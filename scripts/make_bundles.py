@@ -18,7 +18,7 @@ EXCLUDE_SOURCE = (r"^reports/", r"^foundry-results\.log$", r"^workflow-results\.
 NEVER = (r"(^|/)\.env($|\.)", r"node_modules/", r"(^|/)lib/(openzeppelin|forge-std)", r"^tools/", r"\.next", r"^out/", r"^cache/", r"\.pem$", r"\.key$", r"^dist/")
 TEXT_EXT = {".sol", ".ts", ".tsx", ".mjs", ".json", ".md", ".sh", ".py", ".yml", ".yaml", ".css", ".toml", ".txt", ".log", ".gitignore", ".gitattributes", ".nvmrc", ""}
 # 64 hex chars that are NOT a known public artefact (tx hashes / terms hashes / topics appear legitimately in logs, so only flag key-shaped context)
-KEYISH = re.compile(r"(private[_ -]?key|mnemonic|secret|seed phrase)\s*[:=]\s*\S+", re.I)
+KEYISH = re.compile(r"(private[_ -]?key|mnemonic|seed phrase|api[_-]?key|secret|token)\s*[:=]\s*[\"']?(0x[0-9a-fA-F]{64}|[A-Za-z0-9+/_-]{40,})", re.I)
 PEM = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")
 HOME = re.compile(r"(C:[\\/]+Users[\\/]+[^\\/\s\"']+|/c/Users/[^/\s\"']+|/home/[^/\s\"']+)", re.I)
 REPO = re.compile(r"D:[\\/]+AI[\\/]+Escrow-Lab", re.I)
