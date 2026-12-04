@@ -9,4 +9,3 @@ PASS rc=0  npm audit (prod)  -> reports/npm-audit.txt
 PASS rc=0  npm audit (all)  -> reports/npm-audit-all.txt
 PASS rc=0  playwright e2e  -> reports/e2e.txt
 --- done; failures=0
-exit=0

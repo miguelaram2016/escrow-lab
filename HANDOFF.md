@@ -6,7 +6,7 @@ Standing rules (from the project brief): work only in this directory; never touc
 Read `RESULTS-v0.2.md` first (measured numbers), then `docs/SECURITY-FINDINGS.md`, `docs/DISPUTE-RECOVERY-DESIGN.md`, `LEARN.md`.
 
 - Contracts `src/Escrow.sol`, `src/MockUSDC.sol` are **unchanged** from the baseline on purpose: the dispute-settlement policy change is blocked until Miguel approves a design (open decisions are listed at the end of the design doc).
-- Everything else for phase 2B is done: tests (51 Foundry incl. model-based invariants, 20 Playwright browser tests), mutation check, Slither, coverage/gas reports, npm advisories cleared, dev/stop/verify scripts, CI file (never run on GitHub), docs, LEARN.md, bundles (`dist/`).
+- Everything else for phase 2B is done: tests (55 Foundry incl. model-based invariants, 20 Playwright browser tests), mutation check, Slither, coverage/gas reports, npm advisories cleared, dev/stop/verify scripts, CI file (never run on GitHub), docs, LEARN.md, bundles (`dist/`).
 
 ## Live stack
 `bash scripts/dev.sh` / `bash scripts/stop.sh` (Anvil :8545, Next :3000). The e2e suite uses its own :8546/:3100 and does not touch it. `web/.env.local` is generated; restart both halves together.

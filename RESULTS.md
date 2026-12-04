@@ -1,3 +1,5 @@
+> **SUPERSEDED / historical (v0.1 baseline).** Addresses now live in `web/.env.local`, not `web/lib/deployment.json`. See `RESULTS-v0.2.md`.
+
 # Escrow Lab v0.1 — local verification results
 
 ## Scope and decision

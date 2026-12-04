@@ -24,7 +24,7 @@ F-01 (arbiter silence ⇒ permanent lock), F-02 (push payments), F-03 (arbiter d
 | File | Content |
 |---|---|
 | `reports/verify-all-summary.txt` | PASS/FAIL per stage |
-| `reports/forge-test.txt` | 51 Foundry tests incl. invariants |
+| `reports/forge-test.txt` | 55 Foundry tests incl. invariants |
 | `reports/coverage.txt` | line/branch coverage |
 | `reports/gas-report.txt` | gas by function |
 | `reports/slither.txt`, `reports/slither.json` | static analysis |

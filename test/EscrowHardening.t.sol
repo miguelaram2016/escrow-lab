@@ -7,7 +7,7 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {Escrow} from "../src/Escrow.sol";
 import {MockUSDC} from "../src/MockUSDC.sol";
 import {
-    FeeOnTransferToken, OutgoingFeeToken, BlacklistToken, FalseReturnToken, NoReturnToken, HookToken, Party
+    FeeOnTransferToken, OutgoingFeeToken, FeeOnTopToken, ShrinkingBalanceToken, SellerToken, BlacklistToken, FalseReturnToken, NoReturnToken, HookToken, Party
 } from "./mocks/BadTokens.sol";
 
 /// Phase 2B hardening: boundaries, ordering conflicts, concurrency, odd tokens, hostile recipients.
@@ -563,5 +563,51 @@ contract EscrowHardeningTest is Test {
         assertEq(bp.successes(), 0);
         assertEq(ht.balanceOf(address(bp)), AMOUNT / 2);
         assertEq(ht.balanceOf(seller), AMOUNT / 2);
+    }
+
+    // ---------------------------------------------------------------- independent-review follow-ups (R-1..R-4)
+    /// R-1 (review F4): a fee-ON-TOP payout token lets one deal's settlement drain another deal's funds. Documents the limit.
+    function testFeeOnTopTokenDrainsOtherDeals() public {
+        FeeOnTopToken ft = new FeeOnTopToken(); Escrow fe = new Escrow(ft);
+        ft.setFeeFrom(address(fe)); ft.mint(buyer, 2 * AMOUNT + 10);
+        vm.startPrank(buyer); ft.approve(address(fe), type(uint256).max);
+        uint256 a = fe.create(seller, arbiter, AMOUNT, uint64(block.timestamp + 1 days), TERMS);
+        uint256 b = fe.create(seller, arbiter, AMOUNT, uint64(block.timestamp + 1 days), TERMS);
+        vm.stopPrank();
+        vm.prank(seller); fe.cancelBySeller(a);                 // pays buyer AMOUNT, burns 1 extra from the pool
+        assertEq(ft.balanceOf(address(fe)), AMOUNT - 1, "pool is now 1 short of deal b's liability");
+        vm.prank(seller); vm.expectRevert(); fe.cancelBySeller(b); // b can no longer be paid in full
+    }
+
+    /// R-2 (review F5): a shrinking balance reports Panic, not IncorrectDeposit — still atomic, wrong error class.
+    function testShrinkingBalanceTokenRevertsAtomically() public {
+        ShrinkingBalanceToken st = new ShrinkingBalanceToken(); Escrow se = new Escrow(st);
+        st.mint(buyer, AMOUNT); st.mint(address(se), 5);
+        vm.startPrank(buyer); st.approve(address(se), AMOUNT);
+        vm.expectRevert(abi.encodeWithSignature("Panic(uint256)", 0x11));
+        se.create(seller, arbiter, AMOUNT, uint64(block.timestamp + 1 days), TERMS);
+        vm.stopPrank();
+        assertEq(se.nextId(), 1); assertEq(st.balanceOf(buyer), AMOUNT);
+    }
+
+    /// R-3 (review F2): marking delivered from inside the deposit pull. markDelivered/dispute are unguarded, but only the
+    /// SELLER can call them, so this needs the buyer to name the token itself as seller (self-inflicted).
+    function testSellerTokenCanMarkDeliveredDuringCreate() public {
+        SellerToken tk = new SellerToken(); Escrow te = new Escrow(tk);
+        tk.setEscrow(address(te)); tk.mint(buyer, AMOUNT);
+        vm.startPrank(buyer); tk.approve(address(te), AMOUNT);
+        uint256 id = te.create(address(tk), arbiter, AMOUNT, uint64(block.timestamp + 1 days), TERMS);
+        vm.stopPrank();
+        (,,,,,,, Escrow.State s) = te.deals(id);
+        assertEq(uint8(s), uint8(Escrow.State.Delivered), "born Delivered: only possible if the buyer chose the token as seller");
+    }
+
+    /// R-4 (review F1): after markDelivered the buyer has NO refund path; silence for 2 days pays the seller in full.
+    function testNoRefundPathAfterDeliveryClaimPaysSellerInFull() public {
+        (uint256 id, uint64 review) = _delivered();
+        vm.warp(review);
+        vm.prank(buyer); vm.expectRevert(Escrow.WrongState.selector); e.refundExpired(id);
+        e.claimAfterReview(id);
+        assertEq(t.balanceOf(seller), AMOUNT);
     }
 }

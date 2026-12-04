@@ -7,7 +7,7 @@ A hands-on course that uses **this repository** as the textbook. Each lesson: th
 Setup once:
 ```bash
 export PATH="$PWD/tools/foundry:$PATH"     # forge, anvil, cast
-forge test                                  # should end with: 51 tests passed
+forge test                                  # should end with: 55 tests passed
 bash scripts/dev.sh                         # stack up (see docs/DEVELOPMENT.md)
 set -a; . web/.env.local; set +a            # gives you $NEXT_PUBLIC_ESCROW etc.
 R=$NEXT_PUBLIC_RPC_URL; E=$NEXT_PUBLIC_ESCROW; T=$NEXT_PUBLIC_TOKEN

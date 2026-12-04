@@ -116,3 +116,44 @@ contract Party is IHook {
         }
     }
 }
+
+/// Debits the sender value+1 on transfers FROM `feeFrom` (fee on top): pooled escrow balance shrinks by more than it pays.
+contract FeeOnTopToken is ERC20 {
+    address public feeFrom;
+    constructor() ERC20("Top", "TOP") {}
+    function mint(address to, uint256 a) external { _mint(to, a); }
+    function setFeeFrom(address a) external { feeFrom = a; }
+    function _update(address from, address to, uint256 value) internal override {
+        super._update(from, to, value);
+        if (from == feeFrom && from != address(0) && to != address(0)) super._update(from, address(0), 1);
+    }
+}
+
+/// balanceOf reports a SMALLER number after a pull (hostile / rebasing-down token).
+contract ShrinkingBalanceToken is ERC20 {
+    uint256 public penalty;
+    constructor() ERC20("Shrink", "SHR") {}
+    function mint(address to, uint256 a) external { _mint(to, a); }
+    function balanceOf(address a) public view override returns (uint256) { uint256 b = super.balanceOf(a); return b > penalty ? b - penalty : 0; }
+    function _update(address f, address t, uint256 v) internal override {
+        super._update(f, t, v);
+        if (f != address(0) && t != address(0)) penalty = v + 1; // after any transfer, every balance reads lower
+    }
+}
+
+/// Is itself the seller and calls markDelivered from inside transferFrom (re-entry into an unguarded entry point).
+contract SellerToken is ERC20 {
+    address public escrow;
+    bool public ok;
+    constructor() ERC20("SellerTok", "STK") {}
+    function mint(address to, uint256 a) external { _mint(to, a); }
+    function setEscrow(address e) external { escrow = e; }
+    function _update(address f, address t, uint256 v) internal override {
+        super._update(f, t, v);
+        if (escrow != address(0) && t == escrow && !ok) {
+            ok = true;
+            (bool s,) = escrow.call(abi.encodeWithSignature("markDelivered(uint256)", 1));
+            ok = s;
+        }
+    }
+}

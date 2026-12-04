@@ -17,7 +17,7 @@ Start with **[LEARN.md](LEARN.md)** (16 hands-on lessons using this very code) a
 bash scripts/install-foundry.sh      # pinned Foundry 1.10.1, SHA-256 verified, into tools/foundry
 bash scripts/install-deps.sh         # OpenZeppelin v5.4.0 + forge-std v1.9.7 at exact commits, then `npm ci`
 export PATH="$PWD/tools/foundry:$PATH"
-forge test                           # 51 tests
+forge test                           # 55 tests
 bash scripts/dev.sh                  # Anvil :8545 -> deploy -> Next.js http://127.0.0.1:3000
 bash scripts/stop.sh                 # stop exactly what dev.sh started
 bash scripts/verify_all.sh           # full verification, evidence in reports/
@@ -42,7 +42,7 @@ Every one of these is automated in `web/e2e/escrow.spec.ts`.
 - Seller may deliver strictly before the deadline, or refund voluntarily. A missed deadline lets *anyone* refund the buyer.
 - Buyer may release; either party may dispute strictly before the two-day review deadline; after it *anyone* may release to the seller.
 - Only the designated arbiter resolves a dispute (buyer refund amount; remainder to seller). **Known flaw:** no timeout — see finding F-01 and the proposed fix.
-- Terms are hashed, not stored. State is written before transfers; entry points use `nonReentrant`; token support is limited (see [docs/TOKEN-POLICY.md](docs/TOKEN-POLICY.md)).
+- Terms are hashed, not stored. State is written before transfers; every token-moving entry point uses `nonReentrant` (`markDelivered`/`dispute` do not: no external calls); token support is limited (see [docs/TOKEN-POLICY.md](docs/TOKEN-POLICY.md)).
 
 ## Documents
 | Document | Purpose |

@@ -24,7 +24,7 @@ Legend: **Auth** = who may call; **Guards** = state/time checks; **Ext** = exter
 
 | Function | Auth | Guards | Ext | Risk notes |
 |---|---|---|---|---|
-| `constructor(token_)` | deployer | token has code | `code.length` read | Accepts any contract (F-19). Token fixed forever. |
+| `constructor(token_)` | deployer | token has code | `code.length` read | Accepts any contract (F-10). Token fixed forever. |
 | `create(...)` | anyone becomes buyer | 3 distinct non-zero addresses (none = escrow), amount>0, termsHash≠0, deadline in (now, now+365d] | `transferFrom`, `balanceOf` ×2 | State written before the pull (CEI) + `nonReentrant`; exact-delta check rejects fee tokens; reverts are atomic incl. `nextId`. Buyer chooses seller/arbiter — a hostile *buyer* cannot hurt others; a hostile *seller/arbiter address* named by a victim buyer is the buyer's own risk. Seller may be a contract. |
 | `markDelivered` | seller | Funded, `now < deliveryDeadline` | none | Sets `reviewDeadline = now+2d`. Self-attested (F-04). No external call ⇒ no guard needed. |
 | `release` | buyer | Delivered | `_settle` | Early exit for a satisfied buyer. |

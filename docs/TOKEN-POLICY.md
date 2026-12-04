@@ -17,7 +17,7 @@
 | Tokens with `decimals() != 6` | Works; UI assumes 6 | The contract is decimals-agnostic; `web/` hardcodes 6 | not tested |
 | Upgradeable-proxy tokens | **Unsupported** | The token owner can change transfer semantics after deployment | not tested |
 | Token address with no code | **Rejected** | Constructor reverts `InvalidInput` | `testConstructorRejectsNonContractToken` |
-| An address with code that is not an ERC-20 | **Accepted (gap)** | Constructor only checks `code.length`; calls would revert later | not tested (F-19) |
+| An address with code that is not an ERC-20 | **Accepted (gap)** | Constructor only checks `code.length`; calls would revert later | not tested (F-10) |
 
 ## Rules of thumb
 1. Pick the token yourself and verify its source; do not let counterparties choose it (the token is fixed per deployment — good).

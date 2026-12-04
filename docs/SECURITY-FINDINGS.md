@@ -38,6 +38,11 @@ Rated as if the contract held **real value** (that is the standard a commercial 
 | F-11 | Low | Local demo uses public Anvil keys; any non-loopback RPC would be catastrophic | S | **Mitigated:** UI and `deploy.sh` refuse non-loopback RPCs and wrong chain |
 | F-12 | Info | `nonReentrant` on `release` is redundant given state-before-transfer (equivalent mutant) | T | Keep: defence in depth |
 | F-13 | Info | All deal data (incl. `termsHash`) is public; low-entropy terms are guessable | S | Documented |
+| R-1 | Low | Fee-on-top payout token lets settling one deal drain another's funds | I, T | Mitigated by token policy; documented |
+| R-2 | Low | Shrinking `balanceOf` makes the deposit check `Panic(0x11)` instead of `IncorrectDeposit` (still atomic) | I, T | Open; one-line hardening |
+| R-3 | Low | `markDelivered`/`dispute` unguarded; a token named as seller can mark a deal delivered mid-deposit | I, T | Open; self-inflicted by the buyer; add `nonReentrant` or reorder `create` |
+| R-4 | Medium | After `markDelivered` the buyer has no refund path of their own (sharpens F-04/F-09) | I, T | Documented; closed only by a design change |
+| R-5 | Medium | Buyer alone appoints the arbiter; seller never consents (sharpens F-03) | I | Open; folded into design questions |
 | F-14 | Info | Conservation/solvency/terminal-immutability/authorization hold under 32k random calls/run + 19/20 mutants killed | T | Positive evidence |
 | FE-1…FE-7 | Medium→Low | Frontend reliability (stale/race/duplicate/network/reload) | S, T | **Fixed** in v0.2 with browser tests |
 | D-1…D-4 | High (npm) / low exposure | 4 npm advisory entries | A | **Fixed**; 0 remaining |
@@ -98,6 +103,20 @@ Rated as if the contract held **real value** (that is the standard a commercial 
 In `src/` (verified by grep): no `delegatecall`, `selfdestruct`, `tx.origin`, `ecrecover`/signatures, owner/admin, upgradeability, fee, pause, loops, inline assembly, `payable`, or `receive`/`fallback`. Slither's reentrancy, uninitialised-state, arbitrary-send, and unchecked-transfer detectors report nothing.
 
 ---
+## Independent-review follow-ups (R-1…R-5) [I]
+Source: one read-only MiniMax-M3.1-Flash subagent (LLM, not a human), delivered after ~92 minutes, static reading only. I **re-checked each claim myself** and wrote a test wherever it could be reproduced. Verdicts:
+| ID | Reviewer claim | My verdict | Test |
+|---|---|---|---|
+| R-1 (their F4) | Fee-**on-top** token (debits `value+fee`) lets deal A's settlement leave the pool short for deal B | **Confirmed**: pool 1 short, B's settlement reverts. Unsupported-token class (TOKEN-POLICY); my earlier mock only modelled a fee taken out of the amount | `testFeeOnTopTokenDrainsOtherDeals` |
+| R-2 (their F5) | Delta check underflows to Panic(0x11) if balance shrinks | **Confirmed**; atomic, funds safe, wrong error class | `testShrinkingBalanceTokenRevertsAtomically` |
+| R-3 (their F2) | Unguarded `markDelivered`/`dispute` reachable mid-`create` | **Confirmed, but narrower than claimed**: msg.sender must be the seller, so the *token itself* must be named as seller by the buyer. Not exploitable against a third party | `testSellerTokenCanMarkDeliveredDuringCreate` |
+| R-4 (their F1) | After delivery the buyer has no refund path; silence pays seller | **Confirmed**, by design. The "front-run in the same block as `create`" part is not possible: the seller cannot act before the deal exists | `testNoRefundPathAfterDeliveryClaimPaysSellerInFull` |
+| R-5 (their F3) | Buyer picks the arbiter unilaterally | **Valid design point**: the seller sees the arbiter on-chain before working but cannot veto it | none (policy; see design doc) |
+| their F6 | Seller can dispute own delivery | Already F-08, tested | `testSellerCanDisputeOwnDeliveryAndBuyerCannotRelease` |
+| their F7 | Timestamps | No finding; agrees with F-07 | none |
+| doc claims | ARCHITECTURE rebuild-vs-restart, `nonReentrant` overstatement, missing buyer-exit asymmetry, README wording, stale RESULTS.md, **dangling "F-19"** | **All true; fixed** (F-19 should have been F-10) | none |
+The reviewer did not check: reference-model independence, mutation coverage beyond the 20, e2e fidelity, npm claims, or whether reports matched the tree (it changed during their read).
+
 ## Frontend findings (all fixed in v0.2, each backed by a browser test)
 | ID | Sev | Problem in v0.1 UI | Fix | Test |
 |---|---|---|---|---|

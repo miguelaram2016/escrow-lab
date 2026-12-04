@@ -4,7 +4,7 @@
 
 ## How the pieces fit
 
-The Next.js page talks directly to Anvil at `127.0.0.1:8545` via viem. It selects one of three Anvil-controlled unlocked addresses; it does not use a wallet signature or authenticate a user. `MockUSDC` is a token ledger. `Escrow` holds tokens and tracks agreements. Each deployment points at a single immutable token. The node, balances and deployments are ephemeral unless separately persisted. `scripts/deploy.sh` writes the deployed addresses to `web/.env.local` (git-ignored, `NEXT_PUBLIC_*` variables); a new chain requires redeployment **and** a restart of the Next.js server so it picks up the new addresses (`scripts/stop.sh && scripts/dev.sh` does both).
+The Next.js page talks directly to Anvil at `127.0.0.1:8545` via viem. It selects one of three Anvil-controlled unlocked addresses; it does not use a wallet signature or authenticate a user. `MockUSDC` is a token ledger. `Escrow` holds tokens and tracks agreements. Each deployment points at a single immutable token. The node, balances and deployments are ephemeral unless separately persisted. `scripts/deploy.sh` writes the deployed addresses to `web/.env.local` (git-ignored, `NEXT_PUBLIC_*` variables); a new chain requires redeployment **and** a restart (dev server) or **rebuild** (`npm run build` + `next start`) of the Next.js app, because `NEXT_PUBLIC_*` values are inlined into the client bundle at build time (`scripts/stop.sh && scripts/dev.sh` does both for dev).
 
 ## v0.2 system map
 
@@ -28,7 +28,7 @@ The Next.js page talks directly to Anvil at `127.0.0.1:8545` via viem. It select
 | Layer | Files | What it proves |
 |---|---|---|
 | Unit | `test/Escrow.t.sol` (v0.1), `test/EscrowSecurity.t.sol` | Happy paths, basic auth, basic re-entry |
-| Hardening | `test/EscrowHardening.t.sol` (38) | Exact-second boundaries, both orderings of every race, auth matrix, terminal immutability, concurrent deals, donations, odd tokens, hostile recipients |
+| Hardening | `test/EscrowHardening.t.sol` (42) | Exact-second boundaries, both orderings of every race, auth matrix, terminal immutability, concurrent deals, donations, odd tokens, hostile recipients |
 | Mocks | `test/mocks/BadTokens.sol` | Fee-on-transfer, outgoing fee, blacklist, false-return, no-return, ERC-777-style hook + a re-entering `Party` contract |
 | Invariants | `test/EscrowInvariant.t.sol` | A reference model predicts accept/reject, post-state and payouts for every random call; five invariants (solvency, conservation, model agreement, terminal freeze, sequential ids) |
 | Mutation | `scripts/mutation_check.py` | 20 deliberate bugs; the suite must fail for each (19 killed, 1 equivalent survivor) |
@@ -42,7 +42,7 @@ An ERC-20 balance is measured in integer base units. MockUSDC reports six decima
 
 ## State machine
 
-`None → Funded → Delivered → Released` is the normal path. From `Funded`, expiry or seller cancellation goes to `Refunded`. From `Delivered`, seller cancellation goes to `Refunded`, timeout goes to `Released`, or either participant disputes before the review deadline: `Disputed → Resolved` by the arbiter. The terminal states do not transition again. Timeouts do not run themselves; someone must send a transaction. The exact deadline belongs to the timeout side of the boundary.
+`None → Funded → Delivered → Released` is the normal path. From `Funded`, expiry or seller cancellation goes to `Refunded`. From `Delivered`, seller cancellation goes to `Refunded`, timeout goes to `Released`, or either participant disputes before the review deadline: `Disputed → Resolved` by the arbiter. The terminal states do not transition again. **Important asymmetry:** once the seller calls `markDelivered`, the buyer has no refund path of their own. The only routes back to the buyer are the seller volunteering `cancelBySeller` (any time before a dispute) or winning a dispute before the review deadline; silence for two days pays the seller in full (`testNoRefundPathAfterDeliveryClaimPaysSellerInFull`). Timeouts do not run themselves; someone must send a transaction. The exact deadline belongs to the timeout side of the boundary.
 
 ## MockUSDC functions
 
@@ -62,7 +62,7 @@ An ERC-20 balance is measured in integer base units. MockUSDC reports six decima
 - `cancelBySeller(id)`: only the seller, in `Funded` or `Delivered`, can voluntarily refund the buyer. Not available once disputed.
 - `dispute(id)`: buyer or seller, only while delivered and strictly before review deadline, changes state to `Disputed`. No funds move. If the designated arbiter disappears, there is no recovery timeout.
 - `resolve(id, buyerAmount)`: only the arbiter for a disputed deal; `buyerAmount` cannot exceed the deposit. Pays that amount to buyer and the remainder to seller. Arbiter cannot choose a third payout address but has complete discretion over the split.
-- `_settle(...)`: private shared logic computes the split, updates the terminal state **before** external token transfers, and emits `Settled`. If a transfer reverts, all effects in this transaction revert. `nonReentrant` protects the public settlement entry points and creation against nested calls.
+- `_settle(...)`: private shared logic computes the split, updates the terminal state **before** external token transfers, and emits `Settled`. If a transfer reverts, all effects in this transaction revert. `nonReentrant` guards `create` and every function that moves tokens. `markDelivered` and `dispute` are *not* guarded (they make no external call and only the seller / a party can call them), and `create` writes the deal before pulling the deposit, so a token that is also the named seller could mark a deal delivered mid-deposit (test `testSellerTokenCanMarkDeliveredDuringCreate`; self-inflicted by the buyer, see R-3).
 - Solidity also creates public getter functions for `token`, `REVIEW_PERIOD`, `nextId` and `deals(id)`. They disclose stored information; `termsHash` is not encryption. Guessable terms may be recovered by hashing guesses, and the original terms must be stored elsewhere.
 
 ## Trust boundaries and limitations

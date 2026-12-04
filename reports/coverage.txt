@@ -2,7 +2,7 @@ Warning: optimizer settings and `viaIR` have been disabled for accurate coverage
 If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
 See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
 Compiling 37 files with Solc 0.8.30
-Solc 0.8.30 finished in 1.04s
+Solc 0.8.30 finished in 1.08s
 Compiler run successful!
 Analysing contracts...
 Running tests...
@@ -11,59 +11,63 @@ Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
 [PASS] testCallbackCannotReenterSettlement() (gas: 3468158)
 [PASS] testCannotReplayAnyTerminalSettlement() (gas: 3264655)
 [PASS] testFeeDepositRevertsAtomically() (gas: 3117354)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 11.15ms (3.73ms CPU time)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 135.17ms (2.61ms CPU time)
+
+Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
+[PASS] testAuthorizationMatrix() (gas: 826400)
+[PASS] testBlacklistedBuyerBlocksRefundButArbiterCanPaySellerOnly() (gas: 3469794)
+[PASS] testBlacklistedSellerFreezesReleaseUntilUnblocked() (gas: 3545377)
+[PASS] testBuyerCannotRefundHimselfPreDeadline() (gas: 312796)
+[PASS] testConstructorRejectsNonContractToken() (gas: 349275)
+[PASS] testCreateDeadlineBoundaries() (gas: 533486)
+[PASS] testCreateRejectsEveryInvalidInput() (gas: 262041)
+[PASS] testCreateWithoutAllowanceOrBalanceIsAtomic() (gas: 537309)
+[PASS] testDeliveryDeadlineBoundary() (gas: 383958)
+[PASS] testDisputedFundsLockedForeverIfArbiterSilent() (gas: 1251659)
+[PASS] testDonationBeforeCreateDoesNotBreakDeposit() (gas: 439751)
+[PASS] testDonationCannotChangePayouts() (gas: 496186)
+[PASS] testFalseReturningTokenRevertsSettlementAtomically() (gas: 3286859)
+[PASS] testFeeOnTopTokenDrainsOtherDeals() (gas: 3559024)
+[PASS] testFeeOnTransferTokenRejectedAtDeposit() (gas: 3153822)
+[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 338635, ~: 336919)
+[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 397328, ~: 390365)
+[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 518387, ~: 519606)
+[PASS] testHookBuyerCannotReenterOnRefund() (gas: 4125113)
+[PASS] testHookBuyerCannotReenterOnResolve() (gas: 4228586)
+[PASS] testHookSellerCannotReenterOnRelease() (gas: 4153690)
+[PASS] testHookSellerCannotReenterOnResolve() (gas: 4229864)
+[PASS] testManyConcurrentDealsStayIsolated() (gas: 3786456)
+[PASS] testMockUsdcMetadataAndOpenMint() (gas: 88302)
+[PASS] testNoRefundPathAfterDeliveryClaimPaysSellerInFull() (gas: 425688)
+[PASS] testNoReturnValueTokenFullFlowWorks() (gas: 2734881)
+[PASS] testNonexistentDealRejectsEverything() (gas: 210185)
+[PASS] testOrderingDeliverVsExpireRefundAtDeadlineMinusOne() (gas: 348941)
+[PASS] testOrderingDisputeVsSellerCancel() (gas: 479065)
+[PASS] testOrderingReleaseVsDispute() (gas: 486086)
+[PASS] testOutgoingFeeTokenShortsRecipient() (gas: 3349554)
+[PASS] testResolveBoundaries() (gas: 486210)
+[PASS] testReviewDeadlineBoundary() (gas: 402315)
+[PASS] testReviewDeadlineExactSecondOnlyClaimWorks() (gas: 457309)
+[PASS] testReviewPeriodIsExactlyTwoDays() (gas: 313563)
+[PASS] testSellerCanDisputeOwnDeliveryAndBuyerCannotRelease() (gas: 381862)
+[PASS] testSellerCannotCancelAfterDispute() (gas: 380030)
+[PASS] testSellerDeliversOneSecondBeforeDeadline() (gas: 315507)
+[PASS] testSellerTokenCanMarkDeliveredDuringCreate() (gas: 3363496)
+[PASS] testShrinkingBalanceTokenRevertsAtomically() (gas: 3223919)
+[PASS] testTerminalStatesAreImmutable() (gas: 7414771)
+[PASS] testTwoBuyersSameSellerIndependentDeals() (gas: 741821)
+Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 135.87ms (413.88ms CPU time)
 
 Ran 8 tests for test/Escrow.t.sol:EscrowTest
 [PASS] testDealsIsolated() (gas: 682668)
 [PASS] testFundingAndRelease() (gas: 438268)
-[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 545440, ~: 546665)
+[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 545436, ~: 546665)
 [PASS] testInvalidInput() (gas: 112466)
 [PASS] testRefundAtDeadline() (gas: 375502)
 [PASS] testReviewTimeout() (gas: 430224)
 [PASS] testSellerCancel() (gas: 312895)
 [PASS] testUnauthorizedActions() (gas: 413988)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 137.64ms (138.49ms CPU time)
-
-Ran 38 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
-[PASS] testAuthorizationMatrix() (gas: 826377)
-[PASS] testBlacklistedBuyerBlocksRefundButArbiterCanPaySellerOnly() (gas: 3469729)
-[PASS] testBlacklistedSellerFreezesReleaseUntilUnblocked() (gas: 3545333)
-[PASS] testBuyerCannotRefundHimselfPreDeadline() (gas: 312796)
-[PASS] testConstructorRejectsNonContractToken() (gas: 349253)
-[PASS] testCreateDeadlineBoundaries() (gas: 533485)
-[PASS] testCreateRejectsEveryInvalidInput() (gas: 262063)
-[PASS] testCreateWithoutAllowanceOrBalanceIsAtomic() (gas: 537309)
-[PASS] testDeliveryDeadlineBoundary() (gas: 384002)
-[PASS] testDisputedFundsLockedForeverIfArbiterSilent() (gas: 1251680)
-[PASS] testDonationBeforeCreateDoesNotBreakDeposit() (gas: 439795)
-[PASS] testDonationCannotChangePayouts() (gas: 496186)
-[PASS] testFalseReturningTokenRevertsSettlementAtomically() (gas: 3286925)
-[PASS] testFeeOnTransferTokenRejectedAtDeposit() (gas: 3153822)
-[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 338526, ~: 336831)
-[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 397716, ~: 390365)
-[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 518455, ~: 519672)
-[PASS] testHookBuyerCannotReenterOnRefund() (gas: 4125090)
-[PASS] testHookBuyerCannotReenterOnResolve() (gas: 4228652)
-[PASS] testHookSellerCannotReenterOnRelease() (gas: 4153756)
-[PASS] testHookSellerCannotReenterOnResolve() (gas: 4229798)
-[PASS] testManyConcurrentDealsStayIsolated() (gas: 3786455)
-[PASS] testMockUsdcMetadataAndOpenMint() (gas: 88323)
-[PASS] testNoReturnValueTokenFullFlowWorks() (gas: 2734859)
-[PASS] testNonexistentDealRejectsEverything() (gas: 210229)
-[PASS] testOrderingDeliverVsExpireRefundAtDeadlineMinusOne() (gas: 348963)
-[PASS] testOrderingDisputeVsSellerCancel() (gas: 479064)
-[PASS] testOrderingReleaseVsDispute() (gas: 486063)
-[PASS] testOutgoingFeeTokenShortsRecipient() (gas: 3349610)
-[PASS] testResolveBoundaries() (gas: 486254)
-[PASS] testReviewDeadlineBoundary() (gas: 402271)
-[PASS] testReviewDeadlineExactSecondOnlyClaimWorks() (gas: 457309)
-[PASS] testReviewPeriodIsExactlyTwoDays() (gas: 313562)
-[PASS] testSellerCanDisputeOwnDeliveryAndBuyerCannotRelease() (gas: 381774)
-[PASS] testSellerCannotCancelAfterDispute() (gas: 380029)
-[PASS] testSellerDeliversOneSecondBeforeDeadline() (gas: 315507)
-[PASS] testTerminalStatesAreImmutable() (gas: 7414815)
-[PASS] testTwoBuyersSameSellerIndependentDeals() (gas: 741843)
-Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 140.95ms (451.32ms CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 136.12ms (139.18ms CPU time)
 
 Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 [PASS] invariantEscrowBalanceEqualsOpenLiabilities() (runs: 256, calls: 32768, reverts: 0)
@@ -78,7 +82,7 @@ Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 | EscrowHandler | step     | 10923 | 0       | 0        |
 ╰---------------+----------+-------+---------+----------╯
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 26.09s (26.08s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 24.31s (24.31s CPU time)
 
 Ran 1 test for test/EscrowInvariant.t.sol:EscrowModelInvariantTest
 [PASS]
@@ -106,9 +110,9 @@ EscrowModelInvariantTest invariants:
 | ModelHandler | warpToBoundary | 3706  | 0       | 0        |
 ╰--------------+----------------+-------+---------+----------╯
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 52.59s (52.58s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 49.58s (49.58s CPU time)
 
-Ran 5 test suites in 52.59s (78.97s CPU time): 51 tests passed, 0 failed, 0 skipped (51 total tests)
+Ran 5 test suites in 49.59s (74.30s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)
 
 ╭------------------+-----------------+-------------------+-----------------+-----------------╮
 | File             | % Lines         | % Statements      | % Branches      | % Funcs         |

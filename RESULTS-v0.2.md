@@ -4,15 +4,15 @@ Branch `phase-2b-hardening`, baseline `9e84ff4` (v0.1). Date 2026-12-04. All num
 
 ## 1. Bottom line
 - The contracts are **unchanged** (deliberately): the dispute-settlement policy change is blocked on your approval. Everything around them was hardened and measured.
-- **One High finding remains open by design: F-01** — disputed funds lock forever if the arbiter never acts. It is now *demonstrated by a test*, and a fix is *designed but not implemented*.
-- Passed: 51 Foundry tests, 20 browser tests, Slither (0 Medium/High), 0 npm advisories, 100% contract coverage, 19/20 mutants killed (the 20th is provably equivalent).
+- **One High finding remains open by design: F-01** (plus two Medium design points R-4/R-5 from the independent review) — disputed funds lock forever if the arbiter never acts. It is now *demonstrated by a test*, and a fix is *designed but not implemented*.
+- Passed: 55 Foundry tests, 20 browser tests, Slither (0 Medium/High), 0 npm advisories, 100% contract coverage, 19/20 mutants killed (the 20th is provably equivalent).
 - Not passed / not done: no human audit, no independent review of substance yet (see §8), CI never ran on a runner, browser tests only in Chrome, no formal verification.
 
 ## 2. Scoreboard
 | Area | Result | Evidence |
 |---|---|---|
 | `forge build` (solc 0.8.30) | **PASS** | `reports/forge-build.txt` |
-| `forge test` | **PASS — 51 / 51** (0 failed, 0 skipped) in 5 suites | `reports/forge-test.txt` |
+| `forge test` | **PASS — 55 / 55** (0 failed, 0 skipped) in 5 suites | `reports/forge-test.txt` |
 | Fuzz tests | 4 tests × **1,000 runs** each (was 256 × 1) | same |
 | Invariant campaign | 5 model invariants × 256 runs × 128 depth = **32,768 random calls per invariant**, 0 violations, 0 handler reverts | same |
 | Coverage (`forge coverage`) | `Escrow.sol` **100%** lines (57/57), statements (99/99), branches (23/23), functions (10/10); `MockUSDC.sol` 100% | `reports/coverage.txt` |
@@ -29,7 +29,7 @@ Branch `phase-2b-hardening`, baseline `9e84ff4` (v0.1). Date 2026-12-04. All num
 | Commit | Content |
 |---|---|
 | `e76045c` | Dependency fixes: viem 2.58.10 (→ ws 8.23.1), `postcss` override 8.5.34, exact pins |
-| `b195412` | Test suite: hardening (38), model-based invariants, hostile-token mocks |
+| `b195412` | Test suite: hardening (42), model-based invariants, hostile-token mocks |
 | `8924c49` | UI rewrite for reliability + env-based config + 20 Playwright tests |
 | `2ef1cb4` | Toolchain installers, dev/stop scripts, mutation checker, CI file, dispute design proposal |
 | (this phase's later commits) | docs, LEARN.md, findings register, verification script, bundles tooling |
@@ -72,7 +72,7 @@ Formal verification and symbolic execution; external fuzzers (Echidna/Medusa); M
 
 ## 8. Independent review
 - **Phase 2A attempt:** failed instantly with a provider quota error (HTTP 429, MiniMax). Not retried in a loop.
-- **Phase 2B attempt:** one read-only MiniMax-M3.1-Flash subagent was dispatched for the contracts within existing usage limits (no paid provider). It is an LLM, **not a human auditor**. Its findings, if/when delivered, are added to `docs/SECURITY-FINDINGS.md` as **[I]** items; until then **no finding in this report has independent confirmation**. Treat the register as self-review + tooling + tests.
+- **Phase 2B attempt:** completed. One read-only MiniMax-M3.1-Flash subagent (an LLM, **not a human auditor**; static reading only, ~92 min) returned 7 findings and 5 documentation errors. I re-checked every claim: **5 reproduced or confirmed** (tests added: fee-on-top drain, Panic-instead-of-IncorrectDeposit, mid-deposit `markDelivered`, no buyer refund after delivery), 1 narrowed (the mid-deposit re-entry requires the *buyer* to name the token as seller), 1 overlaps an existing finding, 1 is a design point (buyer picks the arbiter). **All 5 documentation errors were real and are fixed**, including a dangling reference to a non-existent finding "F-19". Details: `docs/SECURITY-FINDINGS.md` section R-1…R-5.
 - Claude and ChatGPT reviews are prepared (bundle + brief) but **not performed by me**; they need you to upload the bundle.
 
 ## 9. Bundles (`dist/`, git-ignored)
@@ -84,7 +84,7 @@ Built from committed `HEAD` by `python scripts/make_bundles.py` (refuses to run 
 | `dist/escrow-lab-v0.2-review.zip` | Source + `reports/` evidence + `REVIEW-BRIEF.md` (what to attack, known issues, prompt) + v0.1 evidence logs |
 | `dist/ESCROW-LAB-REVIEW-FLAT.md` | The key review material as one markdown file for chat UIs with file-count limits |
 
-**Clean-room proof:** `bash scripts/verify_clean_room.sh` unpacks the source zip into an empty directory, installs pinned dependencies from scratch, and passed (51 Foundry tests, web `build` and `typecheck`). It found a real bug on its first run: `web/lib/chain.ts` had been silently excluded from git since v0.1 because `.gitignore` said `lib/` (fixed to `/lib/`). The e2e suite was *not* repeated inside the clean room.
+**Clean-room proof:** `bash scripts/verify_clean_room.sh` unpacks the source zip into an empty directory, installs pinned dependencies from scratch, and passed (55 Foundry tests, web `build` and `typecheck`). It found a real bug on its first run: `web/lib/chain.ts` had been silently excluded from git since v0.1 because `.gitignore` said `lib/` (fixed to `/lib/`). The e2e suite was *not* repeated inside the clean room.
 
 ## 10. Recommendations for the next phase
 1. **Decide the dispute policy** (5 questions at the end of `docs/DISPUTE-RECOVERY-DESIGN.md`). F-01 is the only High; everything else waits on it because pull payments, the arbitration window and mutual settlement all rewrite `_settle`.
