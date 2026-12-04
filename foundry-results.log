@@ -1,0 +1,316 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.13s
+Compiler run successful!
+
+Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
+[PASS] testCallbackCannotReenterSettlement() (gas: 2138875)
+[PASS] testCannotReplayAnyTerminalSettlement() (gas: 2087987)
+[PASS] testFeeDepositRevertsAtomically() (gas: 1927150)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.10ms (1.64ms CPU time)
+
+Ran 8 tests for test/Escrow.t.sol:EscrowTest
+[PASS] testDealsIsolated() (gas: 664817)
+[PASS] testFundingAndRelease() (gas: 426785)
+[PASS] testFuzzDisputeSplit(uint256) (runs: 256, μ: 527690, ~: 529218)
+Logs:
+  Bound result 953034528
+
+[PASS] testInvalidInput() (gas: 107436)
+[PASS] testRefundAtDeadline() (gas: 366124)
+[PASS] testReviewTimeout() (gas: 419853)
+[PASS] testSellerCancel() (gas: 304864)
+[PASS] testUnauthorizedActions() (gas: 404909)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 14.56ms (16.23ms CPU time)
+
+Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
+[PASS] invariantEscrowBalanceEqualsOpenLiabilities() (runs: 64, calls: 4096, reverts: 0)
+
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| EscrowHandler | advance  | 1395  | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EscrowHandler | create   | 1350  | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EscrowHandler | step     | 1351  | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+
+Logs:
+  Bound result 448
+  Bound result 7066
+  Bound result 1
+  Bound result 1
+  Bound result 100000
+  Bound result 1027
+  Bound result 1
+  Bound result 2
+  Bound result 1964
+  Bound result 86402
+  Bound result 1722
+  Bound result 5
+  Bound result 5
+  Bound result 371
+  Bound result 1
+  Bound result 3
+  Bound result 5
+  Bound result 6880
+  Bound result 2
+  Bound result 1
+  Bound result 1
+  Bound result 468
+  Bound result 253994
+  Bound result 6
+  Bound result 6
+  Bound result 1000
+  Bound result 4
+  Bound result 3
+  Bound result 6
+  Bound result 179
+  Bound result 240710
+  Bound result 1067
+  Bound result 0
+  Bound result 3
+  Bound result 2
+  Bound result 527
+  Bound result 2
+  Bound result 127343
+  Bound result 123513
+  Bound result 357
+  Bound result 75089
+  Bound result 6724
+  Bound result 1119
+  Bound result 177
+  Bound result 5
+  Bound result 3766
+  Bound result 9
+  Bound result 177
+  Bound result 7
+  Bound result 226386
+  Bound result 6
+  Bound result 1
+  Bound result 86400
+  Bound result 2908
+  Bound result 10
+  Bound result 2408
+  Bound result 75494
+  Bound result 1
+  Bound result 5187
+  Bound result 10339
+  Bound result 5
+  Bound result 5
+  Bound result 172679
+  Bound result 7
+  Bound result 3833
+  Bound result 11
+  Bound result 12
+  Bound result 9
+  Bound result 9549
+  Bound result 12
+  Bound result 181
+  Bound result 15
+  Bound result 4662
+  Bound result 69226
+  Bound result 848
+  Bound result 4
+  Bound result 1452
+  Bound result 7
+  Bound result 4907
+  Bound result 2
+  Bound result 2313
+  Bound result 7
+  Bound result 25849
+  Bound result 1
+  Bound result 180
+  Bound result 19
+  Bound result 180
+  Bound result 2
+  Bound result 654
+  Bound result 7
+  Bound result 467
+  Bound result 172679
+  Bound result 3460
+  Bound result 1
+  Bound result 10
+  Bound result 1234
+  Bound result 39278
+  Bound result 27743
+  Bound result 17036
+  Bound result 987
+  Bound result 2361
+  Bound result 100
+  Bound result 9
+  Bound result 1
+  Bound result 4
+  Bound result 12
+  Bound result 177
+  Bound result 21
+  Bound result 198
+  Bound result 3024
+  Bound result 3
+  Bound result 5290
+  Bound result 8524
+  Bound result 1000
+  Bound result 3831
+  Bound result 3025
+  Bound result 2650
+  Bound result 3
+  Bound result 97308
+  Bound result 420
+  Bound result 178
+  Bound result 1
+  Bound result 1772
+  Bound result 100
+  Bound result 198
+  Bound result 172679
+  Bound result 6
+  Bound result 35
+  Bound result 6
+  Bound result 22
+  Bound result 5
+  Bound result 1041
+  Bound result 36
+  Bound result 1000
+  Bound result 28
+  Bound result 22491
+  Bound result 177
+  Bound result 2542
+  Bound result 624
+  Bound result 792
+  Bound result 30
+  Bound result 2
+  Bound result 28
+  Bound result 2463
+  Bound result 39
+  Bound result 177
+  Bound result 2
+  Bound result 86400
+  Bound result 6
+  Bound result 4
+  Bound result 5575
+  Bound result 6723
+  Bound result 5406
+  Bound result 898
+  Bound result 3916
+  Bound result 31025
+  Bound result 49222
+  Bound result 2865
+  Bound result 100000
+  Bound result 0
+  Bound result 177
+  Bound result 36
+  Bound result 16
+  Bound result 3
+  Bound result 42
+  Bound result 1000
+  Bound result 0
+  Bound result 42
+  Bound result 24651
+  Bound result 64947
+  Bound result 86400
+  Bound result 155
+  Bound result 4772
+  Bound result 41
+  Bound result 52065
+  Bound result 259200
+  Bound result 72795
+  Bound result 3
+  Bound result 2
+  Bound result 1560
+  Bound result 2542
+  Bound result 28
+  Bound result 3
+  Bound result 41
+  Bound result 1
+  Bound result 1
+  Bound result 5083
+  Bound result 3712
+  Bound result 6366
+  Bound result 5353
+  Bound result 2309
+  Bound result 86400
+  Bound result 7
+  Bound result 173257
+  Bound result 40
+  Bound result 178
+  Bound result 6
+  Bound result 100000
+  Bound result 47999
+  Bound result 14658
+  Bound result 3
+  Bound result 579
+  Bound result 194
+  Bound result 3668
+  Bound result 1
+  Bound result 4500
+  Bound result 1074
+  Bound result 3
+  Bound result 1000
+  Bound result 605
+  Bound result 100000
+  Bound result 1449
+  Bound result 49
+  Bound result 191829
+  Bound result 64
+  Bound result 49
+  Bound result 233632
+  Bound result 4146
+  Bound result 177
+  Bound result 6560
+  Bound result 34
+  Bound result 66
+  Bound result 7
+  Bound result 25
+  Bound result 198857
+  Bound result 57377
+  Bound result 5
+  Bound result 999
+  Bound result 4591
+  Bound result 12
+  Bound result 40
+  Bound result 6
+  Bound result 5
+  Bound result 44918
+  Bound result 96231
+  Bound result 3
+  Bound result 47844
+  Bound result 13
+  Bound result 38
+  Bound result 30
+  Bound result 87338
+  Bound result 46
+  Bound result 64
+  Bound result 961
+  Bound result 77513
+  Bound result 86400
+  Bound result 3
+  Bound result 93412
+  Bound result 7
+  Bound result 46
+  Bound result 180
+  Bound result 31
+  Bound result 5
+  Bound result 1
+  Bound result 2
+  Bound result 25561
+  Bound result 29
+  Bound result 1819
+  Bound result 24
+  Bound result 380
+  Bound result 76
+  Bound result 3
+  Bound result 172679
+  Bound result 14
+  Bound result 25
+  Bound result 3
+  Bound result 36134
+  Bound result 70
+  Bound result 18
+  Bound result 11509
+  Bound result 1
+  Bound result 1599
+  Bound result 86400
+  Bound result 231903
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 670.90ms (669.29ms CPU time)
+
+Ran 3 test suites in 673.97ms (686.56ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)

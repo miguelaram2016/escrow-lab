@@ -1,0 +1,11 @@
+lib/
+out/
+cache/
+broadcast/
+web/node_modules/
+web/.next/
+web/.env.local
+web/lib/deployment.json
+.env
+tools/
+web/*.tsbuildinfo
