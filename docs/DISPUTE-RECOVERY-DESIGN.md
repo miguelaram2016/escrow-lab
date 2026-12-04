@@ -1,6 +1,6 @@
 # Dispute recovery — design proposal (NOT IMPLEMENTED, awaiting approval)
 
-Status: **proposal only.** Nothing in `src/` changes dispute settlement until Miguel approves a design.
+Status: **proposal only (revised after review of your preferred policies; decisions and recommended answers at the end).** Nothing in `src/` changes dispute settlement until Miguel approves a design.
 Scope: educational local lab; "commercial" notes are design pressure, not a claim of readiness.
 
 ## 1. The problem, precisely
@@ -77,11 +77,28 @@ Push payouts let one blocked address freeze the other party's money. Replace `_s
 4. Skip **B**, **C2**, arbiter fees/bonds for now.
 5. New invariants: no deal can remain `Disputed` past `arbitrationDeadline` *and* be unsettleable; sum of claimables + open liabilities == balance − donations; a proposal never moves funds; only the counterparty of the proposer can accept; accepted amount equals proposed amount.
 
-### Decisions needed from Miguel
-1. Approve A + C1 + pull payments for v0.3, or choose a subset?
-2. Fallback default: 50/50, or require both parties to choose it per deal?
-3. Arbitration window default/bounds (7 days; 1–30)?
-4. Should `dispute()` require a small bond to deter spam (adds token accounting; I recommend **no** for now)?
-5. Arbiter compensation: none (lab), or a fee in a later phase?
+### Decisions needed from Miguel (original five) — with my recommended answers
+| # | Decision | Recommended answer | Why |
+|---|---|---|---|
+| 1 | Approve A + C1 + pull payments for v0.3, or a subset? | **Approve all three, plus the consent phase (see §6 and `DISPUTE-POLICY-COMPARISON.md` P1).** Ship as milestone M1; leave backup arbiter (B) and signatures (C2) to M2. | A closes F-01 (the only High); C1 gives parties an exit that doesn't depend on the arbiter; pull payments close F-02/R-1. Consent closes R-5 and the "unwilling arbiter" cause of F-01. |
+| 2 | Fallback default: 50/50, or require both parties to choose it per deal? | **No default.** `fallbackBuyerBps` is a mandatory per-deal field that is part of the terms the seller and arbiter accept; the UI forces an explicit choice and shows the token amounts. 50/50 stays available as a *chosen* value. | An unconditional 50/50 silently decides the economics and rewards whoever profits from arbiter silence at the margin; a negotiated value is a price both sides agreed to. |
+| 3 | Arbitration window default and bounds? | **14 days default, bounds 3–30**, agreed per deal (your preference). Review period: **7 days default, bounds 1–30**. | Long enough for a human arbiter, short enough that the lock is bounded; per-deal agreement lets trusted pairs choose shorter. |
+| 4 | Require a bond on `dispute()`? | **No (not in M1).** | Adds token accounting and refund/slash rules; the arbitration cap and mutual settlement already bound the damage of spam disputes. Revisit if dispute abuse is observed. |
+| 5 | Arbiter compensation? | **None in M1; record it as an explicit open question.** Design the terms struct so a fee field can be added later without changing the state machine. | A fee changes conservation accounting (three-way split) and incentives; it deserves its own proposal and tests. Today the arbiter is unpaid, so liveness rests on consent + the fallback. |
 
-Implementation is blocked on these answers by design.
+### Additional decisions raised by review R-1…R-5 and your preferred policies
+| # | Decision | Recommended answer |
+|---|---|---|
+| 6 | How do seller and arbiter consent to terms? | **On-chain two-phase** (`propose` → `accept` ×2 → `fund`). EIP-712 signatures later (M2). |
+| 7 | Review and arbitration periods: constants or per-deal? | **Per-deal agreed values within fixed bounds**, packed in one slot. |
+| 8 | Backup arbiter | **Optional, M2.** Zero address = none. |
+| 9 | Mutual settlement scope | **Open from `Funded` through any non-terminal state** (adds mutual cancel, answers F-09). |
+| 10 | May the seller open a dispute on their own delivery (F-08)? | **No: only the buyer may open a dispute in M1.** The seller already has `cancelBySeller`, mutual settlement, and payment by timeout; a seller-opened dispute only blocks the buyer's `release` and forces arbitration. *This changes who may call `dispute` and needs your explicit call.* |
+| 11 | Token enforcement | **Enforce on-chain what can be enforced** (constructor probes, deposit + payout delta checks, no role address equal to token/escrow) and **allow-list at deployment in `deploy.sh`**; document that blacklisting and upgradeability cannot be enforced. |
+| 12 | Deposit size cap | **`uint128`** (enables packing the settlement proposal); validated at `propose`. |
+| 13 | Where does the work happen? | **Branch `dispute-m1` cut from `81e37c6`**, never on the verified baseline; merge only with your approval. |
+
+Implementation is blocked on your answers by design. See `DISPUTE-POLICY-COMPARISON.md` for the cost/security/incentive analysis of each preferred policy and `REMEDIATION-PLAN.md` for tests and acceptance criteria per finding.
+
+## 6. Relationship to your preferred policies (summary)
+The original proposal (§5) is a **subset** of your preferred set: it has the arbitration window, fallback, mutual settlement and pull payments, but lacks pre-funding consent, the 7-day review period, the 14-day window as the default, explicit (non-default) fallback, optional backup arbitration, explicit no-admin tests and enforced token checks. The comparison document recommends adopting all of them except the backup arbiter (deferred to M2).

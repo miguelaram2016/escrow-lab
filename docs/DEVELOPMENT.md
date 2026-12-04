@@ -15,6 +15,8 @@ Everything is local. Nothing in this repo needs a key, an account, or a network 
 | Next / React / viem / TypeScript / Playwright | 15.5.29 / 19.3.1 / 2.58.10 / 5.9.3 / 1.65.2 | exact |
 | Slither | 0.11.6 | `uv venv tools/venv && uv pip install slither-analyzer==0.11.6` (optional) |
 
+**Node 22 verified:** `.nvmrc`/CI say 22; I ran typecheck, `next build` and a viem import under Node **22.23.5** (obtained locally via `npm install node@22` in a scratch directory) and everything passed; the project is otherwise developed on 26.10.0. The Playwright e2e suite itself ran only on 26.10.0.
+
 Not pinned by hash: Node itself and the CI action versions (`actions/*@v4`, `foundry-toolchain@v1`). Pin to commit SHAs before this runs anywhere that matters.
 
 ## 2. Fresh machine
@@ -45,6 +47,10 @@ bash scripts/verify_all.sh          # build, tests, coverage, gas, slither, web 
 python scripts/mutation_check.py    # ~10 min: breaks Escrow.sol 20 ways, checks the tests notice (restores the file afterwards)
 FOUNDRY_PROFILE=deep forge test     # long fuzz/invariant soak (10k fuzz runs, 1000 x 300 invariant)
 cd web && npx playwright test --headed -g "Lab 1"   # watch a browser test run
+E2E_BROWSER=firefox npx playwright test              # also: webkit | chromium | chrome (default). First: npx playwright install firefox webkit
+E2E_ALL=1 FORMAL=1 bash scripts/verify_all.sh        # adds Firefox + WebKit + Halmos symbolic checks
+bash scripts/test_lifecycle.sh                         # start/stop reliability: 3 cycles, double stop, stale PIDs after a hard kill, busy port
+bash scripts/verify_formal.sh                          # Halmos (see docs/FORMAL-AND-STRONGER-TESTING.md)
 ```
 Evidence is written to `reports/`. Do not run `mutation_check.py` and `verify_all.sh` at the same time (the first edits `src/Escrow.sol` in place).
 

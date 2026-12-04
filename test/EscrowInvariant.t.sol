@@ -27,6 +27,10 @@ contract ModelHandler is Test {
     uint256[7] public okCount;           // successful calls per function (coverage evidence)
     uint256[7] public revertCount;
     mapping(uint256 => bytes32) public frozenHash; // terminal-state fingerprint
+    mapping(uint256 => uint8) public shadowState;   // the state the MODEL says each deal is in (independent of the contract)
+    mapping(uint256 => uint256) public paidBuyer;   // cumulative tokens the buyer received from this deal
+    mapping(uint256 => uint256) public paidSeller;
+    mapping(uint256 => uint256) public settleCount; // how many times this deal paid out (must be 0 or 1)
 
     constructor(Escrow e_, MockUSDC t_) {
         e = e_; t = t_;
@@ -54,6 +58,7 @@ contract ModelHandler is Test {
         try e.create(s, a, amount, dl, keccak256(abi.encode(created))) returns (uint256 id) {
             if (id != created + 1) _fail("id not sequential");
             created++;
+            shadowState[id] = uint8(Escrow.State.Funded);
         } catch { _fail("valid create reverted"); }
         _record();
     }
@@ -129,6 +134,8 @@ contract ModelHandler is Test {
         else if (fn == 5) want = Escrow.State.Disputed;
         else { want = Escrow.State.Resolved; payB = p.split; payS = p.amt - p.split; }
         if (post != want) _fail("wrong post state");
+        shadowState[id] = uint8(want);
+        if (payB + payS != 0) { settleCount[id]++; paidBuyer[id] += payB; paidSeller[id] += payS; }
         if (db != payB || ds != payS) _fail("wrong payout");
         if (p.eb - t.balanceOf(address(e)) != payB + payS) _fail("escrow outflow != payout");
     }
@@ -237,6 +244,25 @@ contract EscrowModelInvariantTest is StdInvariant, Test {
         for (uint256 id = 1; id <= h.created(); id++) {
             bytes32 f = h.frozenHash(id);
             if (f != bytes32(0)) assertEq(h.hashOf(id), f, "terminal deal mutated");
+        }
+    }
+
+    /// Stronger: the contract's recorded state equals the model's independently tracked state for EVERY deal.
+    function invariant_shadowStateMatches() public view {
+        for (uint256 id = 1; id <= h.created(); id++) {
+            (,,,,,,, Escrow.State st) = e.deals(id);
+            assertEq(uint8(st), h.shadowState(id), "contract state diverged from model");
+        }
+    }
+
+    /// Stronger: each deal pays out at most once, exactly its amount, and only when terminal.
+    function invariant_perDealPayoutExactlyOnce() public view {
+        for (uint256 id = 1; id <= h.created(); id++) {
+            (,,, uint256 amt,,,, Escrow.State st) = e.deals(id);
+            bool terminal = st == Escrow.State.Released || st == Escrow.State.Refunded || st == Escrow.State.Resolved;
+            assertLe(h.settleCount(id), 1, "paid twice");
+            if (terminal) { assertEq(h.paidBuyer(id) + h.paidSeller(id), amt, "terminal deal not paid exactly"); assertEq(h.settleCount(id), 1); }
+            else { assertEq(h.paidBuyer(id) + h.paidSeller(id), 0, "open deal already paid"); }
         }
     }
 

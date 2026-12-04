@@ -23,5 +23,11 @@ stage "web typecheck"          web-typecheck.txt   bash -c 'cd web && npm run bu
 stage "web build"              web-build.txt       bash -c 'cd web && npm run build'
 stage "npm audit (prod)"       npm-audit.txt       bash -c 'cd web && npm audit --omit=dev'
 stage "npm audit (all)"        npm-audit-all.txt   bash -c 'cd web && npm audit'
-stage "playwright e2e"         e2e.txt             bash -c 'cd web && npx playwright test'
+stage "playwright e2e (chrome)" e2e.txt            bash -c 'cd web && npx playwright test'
+# Optional extras: E2E_ALL=1 adds Firefox + WebKit; FORMAL=1 adds Halmos (needs tools/venv with halmos)
+if [ "${E2E_ALL:-0}" = 1 ]; then
+  stage "playwright e2e (firefox)" e2e-firefox.txt bash -c 'cd web && E2E_BROWSER=firefox npx playwright test'
+  stage "playwright e2e (webkit)"  e2e-webkit.txt  bash -c 'cd web && E2E_BROWSER=webkit npx playwright test'
+fi
+if [ "${FORMAL:-0}" = 1 ]; then stage "halmos symbolic checks" halmos.txt bash scripts/verify_formal.sh; fi
 echo "--- done; failures=$FAIL"; exit $FAIL

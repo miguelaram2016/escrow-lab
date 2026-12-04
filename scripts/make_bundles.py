@@ -107,9 +107,24 @@ def main():
     flat = DIST / "ESCROW-LAB-REVIEW-FLAT.md"
     flat.write_text("".join(parts), encoding="utf-8")
 
-    for p in (src_zip, rev_zip, flat):
+    # consolidated package for external reviewers (ChatGPT / Claude): code + tests + threat model + findings + design + plan
+    cons_docs = ["docs/CONSOLIDATED-REVIEW-BRIEF.md", "docs/SECURITY-FINDINGS.md", "docs/THREAT-MODEL.md", "docs/TOKEN-POLICY.md", "docs/INDEPENDENT-REVIEW-RAW.md",
+                 "docs/DISPUTE-RECOVERY-DESIGN.md", "docs/DISPUTE-POLICY-COMPARISON.md", "docs/REMEDIATION-PLAN.md", "docs/FORMAL-AND-STRONGER-TESTING.md", "docs/DEPENDENCY-AUDIT.md", "ARCHITECTURE.md", "RESULTS-v0.2.md"]
+    cons_code = sorted(n for n in pool if n.endswith(".sol")) + ["web/lib/chain.ts", "web/app/page.tsx", "web/e2e/escrow.spec.ts", "web/e2e/helpers.ts", "scripts/deploy.sh", "scripts/mutation_check.py", "scripts/verify_formal.sh"]
+    cons_reports = ["reports/mutation-results.md", "reports/halmos.txt", "reports/forge-test.txt", "reports/coverage.txt", "reports/slither.txt", "reports/deep-soak.txt", "reports/verify-all-summary.txt"]
+    cons = {n: pool[n] for n in cons_docs + cons_code + cons_reports if n in pool}
+    cons_zip = DIST / f"escrow-lab-consolidated-review.zip"
+    write_zip(cons_zip, cons, "escrow-lab-consolidated-review")
+    cparts = [f"# Escrow Lab — consolidated review file (commit {head})\n\nOne markdown file; each section is a repository file. Start with CONSOLIDATED-REVIEW-BRIEF.md. Paths sanitised; no secrets.\n"]
+    for n in cons:
+        lang = {"sol": "solidity", "ts": "ts", "tsx": "tsx", "sh": "bash", "py": "python"}.get(n.rsplit(".", 1)[-1], "")
+        body = cons[n].decode("utf-8", errors="replace")
+        cparts.append(f"\n\n---\n## FILE: {n}\n\n" + (body if n.endswith(".md") and not n.startswith("reports/") else f"```{lang}\n{body}\n```"))
+    cons_flat = DIST / "ESCROW-LAB-CONSOLIDATED-REVIEW.md"
+    cons_flat.write_text("".join(cparts), encoding="utf-8")
+    for p in (src_zip, rev_zip, flat, cons_zip, cons_flat):
         print(f"{p.name:42} {p.stat().st_size/1024:8.1f} KiB  sha256 {sha(p.read_bytes())}")
-    (DIST / "BUNDLE-HASHES.txt").write_text("".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in (src_zip, rev_zip, flat)) + f"commit {head}\n", encoding="utf-8")
+    (DIST / "BUNDLE-HASHES.txt").write_text("".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in (src_zip, rev_zip, flat, cons_zip, cons_flat)) + f"commit {head}\n", encoding="utf-8")
     print(f"source files: {len(src_entries)}, review files: {len(review_entries)}, HEAD {head}")
 
 

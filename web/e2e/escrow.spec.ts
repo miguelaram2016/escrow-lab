@@ -172,6 +172,7 @@ test.describe('failure handling', () => {
   test('RPC outage: banner shown, actions locked, recovers automatically', async ({page}) => {
     const id = await newDeal({deliver: true});
     await open(page, id, 'buyer');
+    await expect(status(page)).toContainText('Delivered');        // have real state on screen before the outage (slower browsers race otherwise)
     const off = await hookRpc(page, () => 'abort');
     await expect(page.getByTestId('conn')).toContainText('Cannot reach the local RPC');
     await expect(action(page, 'release')).toBeDisabled();

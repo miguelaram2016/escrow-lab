@@ -1,0 +1,8 @@
+Running 6 tests for test/formal/EscrowSymbolic.t.sol:EscrowSymbolic
+[32m[PASS][0m check_disputeXorClaim(uint256) (paths: 2, time: 0.09s, bounds: [])
+[32m[PASS][0m check_markDeliveredOnlyBeforeDeadline(uint256) (paths: 2, time: 0.05s, bounds: [])
+[32m[PASS][0m check_refundOnlyAtOrAfterDeadline(uint256,address) (paths: 3, time: 0.06s, bounds: [])
+[32m[PASS][0m check_releaseOnlyBuyer(address) (paths: 3, time: 0.05s, bounds: [])
+[32m[PASS][0m check_resolveConserves(uint256) (paths: 4, time: 0.21s, bounds: [])
+[32m[PASS][0m check_terminalAcceptsNothing(address,uint256) (paths: 2, time: 0.07s, bounds: [])
+Symbolic test result: 6 passed; 0 failed; time: 0.64s

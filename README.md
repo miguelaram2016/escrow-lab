@@ -50,7 +50,11 @@ Every one of these is automated in `web/e2e/escrow.spec.ts`.
 | [RESULTS-v0.2.md](RESULTS-v0.2.md) | Measured results of phase 2B, what passed/failed/was skipped, next-phase recommendations |
 | [docs/SECURITY-FINDINGS.md](docs/SECURITY-FINDINGS.md) | Severity-ranked findings register with provenance |
 | [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | Actors, assets, function-by-function review |
-| [docs/DISPUTE-RECOVERY-DESIGN.md](docs/DISPUTE-RECOVERY-DESIGN.md) | **Proposal awaiting approval** — not implemented |
+| [docs/DISPUTE-RECOVERY-DESIGN.md](docs/DISPUTE-RECOVERY-DESIGN.md) | **Proposal awaiting approval** — not implemented; ends with decisions + recommended answers |
+| [docs/DISPUTE-POLICY-COMPARISON.md](docs/DISPUTE-POLICY-COMPARISON.md) | Existing proposal vs the nine preferred policies: complexity, gas, security, incentives |
+| [docs/REMEDIATION-PLAN.md](docs/REMEDIATION-PLAN.md) | F-01 and R-1…R-5: regression tests and acceptance criteria |
+| [docs/INDEPENDENT-REVIEW-RAW.md](docs/INDEPENDENT-REVIEW-RAW.md) | The independent reviewer's output with my disposition of each claim |
+| [docs/FORMAL-AND-STRONGER-TESTING.md](docs/FORMAL-AND-STRONGER-TESTING.md) | Halmos, soak runs, SMTChecker, what else exists |
 | [docs/TOKEN-POLICY.md](docs/TOKEN-POLICY.md) | Supported / unsupported token behaviour, with tests |
 | [docs/DEPENDENCY-AUDIT.md](docs/DEPENDENCY-AUDIT.md) | npm advisories: path, exposure, fix |
 | [RESULTS.md](RESULTS.md) | v0.1 baseline results (historical) |
