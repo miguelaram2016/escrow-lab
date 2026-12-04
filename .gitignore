@@ -9,3 +9,17 @@ web/lib/deployment.json
 .env
 tools/
 web/*.tsbuildinfo
+.run/
+web/.next-e2e/
+web/test-results/
+web/playwright-report/
+web/.e2e/
+web/.env.local
+out/
+cache/
+cache_forge/
+coverage/
+lcov.info
+tools/venv/
+reports/*.orig
+web/next-env.d.ts
