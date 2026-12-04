@@ -10,7 +10,8 @@ ZIP=$(ls -t dist/escrow-lab-*-source.zip | head -n1)
 WORK="${CLEANROOM_DIR:-$ROOT/../Escrow-Lab-cleanroom}"
 [ ! -e "$WORK" ] || { echo "$WORK already exists; remove it or set CLEANROOM_DIR" >&2; exit 1; }
 mkdir -p "$WORK"
-python3 -I -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ZIP" "$WORK"
+native() { cygpath -m "$1" 2>/dev/null || echo "$1"; }   # native Python on Windows cannot read /d/... paths
+python3 -I -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$(native "$ZIP")" "$(native "$WORK")"
 cd "$WORK"/*/
 bash scripts/install-deps.sh
 forge test 2>&1 | tail -3
