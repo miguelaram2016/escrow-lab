@@ -1,0 +1,55 @@
+name: ci
+# Local-only project: this workflow exists so the repo is CI-ready. It is NOT active until a remote is added (needs approval).
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+env:
+  FOUNDRY_VERSION: v1.10.1
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with: {version: v1.10.1}
+      - name: Install pinned Solidity libs
+        run: bash scripts/install-deps.sh
+      - run: forge build --sizes
+      - run: forge test -vv
+      - name: Coverage and gas
+        run: |
+          forge coverage --report summary --no-match-coverage 'test|lib'
+          forge test --gas-report > gas-report.txt
+      - name: Slither (fails on medium or worse)
+        run: |
+          pip install slither-analyzer==0.11.6
+          slither . --filter-paths "lib|test" --fail-medium
+  web:
+    runs-on: ubuntu-24.04
+    defaults: {run: {working-directory: web}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Production dependency audit (high or worse fails)
+        run: npm audit --omit=dev --audit-level=high
+  e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with: {version: v1.10.1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: bash scripts/install-deps.sh
+      - run: cd web && npx playwright install --with-deps chromium
+      - run: cd web && npx playwright test
+        env: {CI: 'true'}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: {name: playwright-report, path: web/playwright-report}
