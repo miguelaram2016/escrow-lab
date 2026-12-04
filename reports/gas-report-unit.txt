@@ -1,0 +1,12 @@
+| Deployment Cost                | Deployment Size |        |        |        |         |
+|                         979445 |            4311 |        |        |        |         |
+| cancelBySeller                 |           30963 |  53775 |  56632 |  73732 |       3 |
+| claimAfterReview               |           28844 |  29026 |  28844 |  73678 |     258 |
+| create                         |           28101 | 230417 | 232789 | 232789 |     266 |
+| dispute                        |           28008 |  32519 |  32555 |  32555 |     258 |
+| markDelivered                  |           25908 |  35589 |  35656 |  35656 |     262 |
+| refundExpired                  |           30919 |  43753 |  43753 |  56588 |       2 |
+| release                        |           28801 |  51740 |  52275 |  73609 |       4 |
+| resolve                        |           31065 |  49187 |  33245 |  84638 |     768 |
+| Deployment Cost                    | Deployment Size |       |        |       |         |
+|                             508004 |            2333 |       |        |       |         |

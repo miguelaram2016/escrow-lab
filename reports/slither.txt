@@ -1,0 +1,22 @@
+'forge clean' running (wd: D:\AI\Escrow-Lab)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: D:\AI\Escrow-Lab)
+
+Detector: timestamp
+Escrow.create(address,address,uint256,uint64,bytes32) (src/Escrow.sol#35-45) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deliveryDeadline <= block.timestamp || deliveryDeadline > block.timestamp + 31536000 (src/Escrow.sol#38-39)
+Escrow.markDelivered(uint256) (src/Escrow.sol#45-54) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= d.deliveryDeadline (src/Escrow.sol#51)
+Escrow.refundExpired(uint256) (src/Escrow.sol#61-68) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < d.deliveryDeadline (src/Escrow.sol#67)
+Escrow.claimAfterReview(uint256) (src/Escrow.sol#68-75) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < d.reviewDeadline (src/Escrow.sol#74)
+Escrow.dispute(uint256) (src/Escrow.sol#82-90) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= d.reviewDeadline (src/Escrow.sol#89)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+. analyzed (13 contracts with 102 detectors), 5 result(s) found

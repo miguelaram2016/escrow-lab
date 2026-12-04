@@ -85,6 +85,13 @@ contract EscrowHardeningTest is Test {
         assertEq(e.nextId(), 1);
     }
 
+    function testMockUsdcMetadataAndOpenMint() public {
+        assertEq(t.decimals(), 6);
+        assertEq(t.symbol(), "mUSDC");
+        vm.prank(stranger); t.mint(stranger, 1); // anyone can mint: it is a lab token, never money
+        assertEq(t.balanceOf(stranger), 1);
+    }
+
     function testConstructorRejectsNonContractToken() public {
         vm.expectRevert(Escrow.InvalidInput.selector);
         new Escrow(IERC20(address(0xDEAD)));

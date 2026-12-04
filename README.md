@@ -1,71 +1,60 @@
 # Escrow Lab
 
-Educational AzTech smart-contract escrow prototype. Local Anvil only. No real funds, no mainnet deployment, no custody service. Tested locally as documented below; not independently audited or suitable for real funds.
+Educational AzTech smart-contract escrow lab. **Local Anvil only. Fake money. Not audited. Not for real funds.** Version **v0.2** (phase 2B: security hardening and reliability) on branch `phase-2b-hardening`; the verified v0.1 baseline is commit `9e84ff4`.
 
-## Windows workspace and results
-
-The isolated AORUS workspace is `D:/AI/Escrow-Lab`. Foundry 1.10.1 is installed in `tools/foundry` rather than system-wide. The exact Solidity dependency revisions, measured results, risks, and reproducible local commands are in [RESULTS.md](RESULTS.md); the function-by-function Solidity walkthrough is in [ARCHITECTURE.md](ARCHITECTURE.md). The local Git repository has no remote; publishing requires separate approval.
-
-The browser uses public, unlocked Anvil accounts and a hardcoded localhost RPC. This is a toy, not a wallet or secure custody architecture. The browser can control the local node; keep it isolated, and do not use real credentials or real funds.
+> Local-only repository: no remote, nothing published. Publishing or deploying beyond localhost requires explicit approval.
 
 ## What you learn
 - ERC-20 balances, approvals and `transferFrom` (approval and funding are distinct transactions).
 - State machines, role-based authorization, events, block timestamps and hashing agreement terms.
-- Contract tests, fuzz testing and frontend reads/writes through viem.
+- Foundry unit, fuzz and **model-based invariant** tests; hostile-token tests; mutation testing.
+- Browser tests for a viem/Next.js front end (stale state, RPC failures, duplicate clicks, reloads).
 
-## Run locally (WSL2 recommended on Windows)
-Install Node.js 22+, Python 3, Git and Foundry from https://getfoundry.sh/introduction/installation/ . Use the same WSL environment for Anvil and the frontend. Run these commands in the extracted project directory:
+Start with **[LEARN.md](LEARN.md)** (16 hands-on lessons using this very code) and **[ARCHITECTURE.md](ARCHITECTURE.md)** (every contract function explained).
 
+## Quick start (Windows via Git Bash, Linux, macOS)
 ```bash
-# Initialize a local repository so Foundry can install dependencies.
-git init
-forge install OpenZeppelin/openzeppelin-contracts@v5.4.0 --no-git
-forge install foundry-rs/forge-std@v1.9.7 --no-git
-forge build
-forge test -vvv
+bash scripts/install-foundry.sh      # pinned Foundry 1.10.1, SHA-256 verified, into tools/foundry
+bash scripts/install-deps.sh         # OpenZeppelin v5.4.0 + forge-std v1.9.7 at exact commits, then `npm ci`
+export PATH="$PWD/tools/foundry:$PATH"
+forge test                           # 51 tests
+bash scripts/dev.sh                  # Anvil :8545 -> deploy -> Next.js http://127.0.0.1:3000
+bash scripts/stop.sh                 # stop exactly what dev.sh started
+bash scripts/verify_all.sh           # full verification, evidence in reports/
 ```
+Details, troubleshooting and `cast` commands to inspect transactions and events: **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
 
-Terminal 1 (keep running; bind only to loopback):
+## Safety rules
+- The demo signs with Anvil's **public** accounts #0-#2. Never fund them on any real chain; never expose Anvil or the Next.js server beyond loopback.
+- `scripts/deploy.sh` and the UI refuse non-loopback RPC URLs and any chain id other than 31337.
+- No private keys, `.env` files or credentials belong in this repo. `web/.env.local` (generated, git-ignored) holds only public test addresses.
 
-```bash
-anvil --host 127.0.0.1 --chain-id 31337
-```
+## First lab (still valid)
+1. As buyer, enter terms and 100 mUSDC → **Approve & fund escrow** (two transactions; a sufficient existing allowance is reused).
+2. As seller **Mark delivered**; as buyer **Approve & release**; the seller's balance rises by 100.
+3. New agreement → deliver → buyer **Open dispute** → as arbiter **Resolve split** with 40 → buyer gets 40, seller 60.
+4. New agreement with a 1-day window; move the local clock (`cast rpc evm_increaseTime 86400` then `evm_mine`) → **Refund expired** becomes available to anyone.
+5. New agreement, deliver, move the clock 2 days → **Finalize after review** pays the seller; disputing is no longer possible.
+Every one of these is automated in `web/e2e/escrow.spec.ts`.
 
-Terminal 2:
+## Contract design (unchanged from v0.1)
+- Buyer funds a deal in one escrow transaction after approving. Three distinct non-zero participants; fixed token; no admin, upgrades or fees.
+- Seller may deliver strictly before the deadline, or refund voluntarily. A missed deadline lets *anyone* refund the buyer.
+- Buyer may release; either party may dispute strictly before the two-day review deadline; after it *anyone* may release to the seller.
+- Only the designated arbiter resolves a dispute (buyer refund amount; remainder to seller). **Known flaw:** no timeout — see finding F-01 and the proposed fix.
+- Terms are hashed, not stored. State is written before transfers; entry points use `nonReentrant`; token support is limited (see [docs/TOKEN-POLICY.md](docs/TOKEN-POLICY.md)).
 
-```bash
-bash scripts/deploy.sh
-cd web
-npm install
-npm run typecheck
-npm run build
-npm run dev
-```
+## Documents
+| Document | Purpose |
+|---|---|
+| [RESULTS-v0.2.md](RESULTS-v0.2.md) | Measured results of phase 2B, what passed/failed/was skipped, next-phase recommendations |
+| [docs/SECURITY-FINDINGS.md](docs/SECURITY-FINDINGS.md) | Severity-ranked findings register with provenance |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | Actors, assets, function-by-function review |
+| [docs/DISPUTE-RECOVERY-DESIGN.md](docs/DISPUTE-RECOVERY-DESIGN.md) | **Proposal awaiting approval** — not implemented |
+| [docs/TOKEN-POLICY.md](docs/TOKEN-POLICY.md) | Supported / unsupported token behaviour, with tests |
+| [docs/DEPENDENCY-AUDIT.md](docs/DEPENDENCY-AUDIT.md) | npm advisories: path, exposure, fix |
+| [RESULTS.md](RESULTS.md) | v0.1 baseline results (historical) |
+| [HANDOFF.md](HANDOFF.md) | Agent/maintainer handoff |
 
-Open http://localhost:3000. The script uses the first three default Anvil unlocked accounts. Do not change the default Anvil mnemonic for this demo; these accounts are public test accounts, not secure wallets. Never fund them on a public chain. Do not expose Anvil to a LAN, tunnel, or the internet. The deployment script writes the ABI-compatible addresses to `web/lib/deployment.json`; rerun it after restarting a fresh Anvil node. If port 3000 is busy use the port printed by Next.js. Dependencies are not vendored; an npm lockfile should be generated and committed after successful installation.
-
-## First lab
-1. Choose buyer, enter terms and 100 mUSDC, click Approve & fund escrow. This sends two transactions; if funding fails after approval, the allowance may remain until changed. The escrow does not have a separate arbitrary transfer method.
-2. Switch to seller, mark delivered. Switch to buyer, approve and release. Confirm seller balance increases by 100.
-3. Create another agreement. Mark delivered, dispute as buyer, switch to arbiter and resolve by refunding 40 mUSDC; the seller receives 60.
-4. Create a new agreement with a one-day deadline. Before delivery, in a separate terminal run `cast rpc evm_increaseTime 86400 --rpc-url http://127.0.0.1:8545` and `cast rpc evm_mine --rpc-url http://127.0.0.1:8545`. Refresh; refund expired. These commands change the local chain clock only.
-5. Create a new agreement, deliver, increase local time by 172800 seconds and mine. Refresh; finalize after review.
-
-## Contract design
-- Buyer creates and funds a deal in one escrow transaction after approval.
-- Three distinct nonzero participant addresses; fixed token; no global admin, upgrades or protocol fee.
-- Seller may deliver strictly before deadline, or voluntarily refund before dispute. A missed delivery deadline permits anyone to trigger a refund, paid only to the buyer.
-- Buyer can approve delivery and release funds. Either participant can dispute strictly before the two-day review deadline. After that deadline anyone may trigger release to the seller.
-- Only the designated arbiter resolves a disputed deal, specifying the buyer refund; the balance goes to the seller. The arbiter cannot pay itself via resolution. No automatic dispute timeout is implemented: if the arbiter disappears, funds may be stuck indefinitely.
-- Terms are hashed, not stored in plaintext. A hash does not prove that work was done, prevent guessing low-entropy text or establish legal enforceability. Participants must preserve the exact terms separately. The demo UI does not yet persist terms or allow custom participants.
-- Funds transfer after state is updated, using OpenZeppelin SafeERC20 and ReentrancyGuard. This design assumes a standard non-rebasing token with predictable transfers. Do not substitute arbitrary tokens.
-- Deadlines require someone to send a transaction; contracts do not wake up by themselves. Delivery is self-attested by seller. The review window requires the buyer to monitor it.
-
-## Acceptance gate before calling this runnable
-- `forge build` and `forge test -vvv` pass; add stateful invariant testing for escrow liabilities, nonstandard token tests and adversarial/reentrancy tests.
-- `npm install`, `npm run typecheck`, `npm run build` pass; review resolved versions and advisories, commit lockfile.
-- Run all five labs in browser and verify receipts, balances and role/state guards. Test page reload, rapid role changes, failed RPC and failed transactions.
-- Only after these checks, consider a separate Sepolia testnet configuration with user-signed wallet transactions and test assets. Never reuse local account credentials. No real-value deployment without independent security review and legal/compliance assessment.
-
-## Files
-`src/` contracts; `test/` Foundry tests; `scripts/deploy.sh` local deploy; `web/` Next.js interface. No database or private keys needed. The generated deployment file and dependency folders are ignored.
+## Layout
+`src/` contracts · `test/` Foundry tests (+ `test/mocks/`) · `scripts/` deploy, dev/stop, verify, mutation, installers · `web/` Next.js UI (+ `web/e2e/` Playwright) · `docs/` · `reports/` generated evidence · `.github/workflows/ci.yml` (inactive until a remote exists).

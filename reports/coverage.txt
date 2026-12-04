@@ -1,0 +1,121 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 37 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.04s
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
+[PASS] testCallbackCannotReenterSettlement() (gas: 3468158)
+[PASS] testCannotReplayAnyTerminalSettlement() (gas: 3264655)
+[PASS] testFeeDepositRevertsAtomically() (gas: 3117354)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 11.15ms (3.73ms CPU time)
+
+Ran 8 tests for test/Escrow.t.sol:EscrowTest
+[PASS] testDealsIsolated() (gas: 682668)
+[PASS] testFundingAndRelease() (gas: 438268)
+[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 545440, ~: 546665)
+[PASS] testInvalidInput() (gas: 112466)
+[PASS] testRefundAtDeadline() (gas: 375502)
+[PASS] testReviewTimeout() (gas: 430224)
+[PASS] testSellerCancel() (gas: 312895)
+[PASS] testUnauthorizedActions() (gas: 413988)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 137.64ms (138.49ms CPU time)
+
+Ran 38 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
+[PASS] testAuthorizationMatrix() (gas: 826377)
+[PASS] testBlacklistedBuyerBlocksRefundButArbiterCanPaySellerOnly() (gas: 3469729)
+[PASS] testBlacklistedSellerFreezesReleaseUntilUnblocked() (gas: 3545333)
+[PASS] testBuyerCannotRefundHimselfPreDeadline() (gas: 312796)
+[PASS] testConstructorRejectsNonContractToken() (gas: 349253)
+[PASS] testCreateDeadlineBoundaries() (gas: 533485)
+[PASS] testCreateRejectsEveryInvalidInput() (gas: 262063)
+[PASS] testCreateWithoutAllowanceOrBalanceIsAtomic() (gas: 537309)
+[PASS] testDeliveryDeadlineBoundary() (gas: 384002)
+[PASS] testDisputedFundsLockedForeverIfArbiterSilent() (gas: 1251680)
+[PASS] testDonationBeforeCreateDoesNotBreakDeposit() (gas: 439795)
+[PASS] testDonationCannotChangePayouts() (gas: 496186)
+[PASS] testFalseReturningTokenRevertsSettlementAtomically() (gas: 3286925)
+[PASS] testFeeOnTransferTokenRejectedAtDeposit() (gas: 3153822)
+[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 338526, ~: 336831)
+[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 397716, ~: 390365)
+[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 518455, ~: 519672)
+[PASS] testHookBuyerCannotReenterOnRefund() (gas: 4125090)
+[PASS] testHookBuyerCannotReenterOnResolve() (gas: 4228652)
+[PASS] testHookSellerCannotReenterOnRelease() (gas: 4153756)
+[PASS] testHookSellerCannotReenterOnResolve() (gas: 4229798)
+[PASS] testManyConcurrentDealsStayIsolated() (gas: 3786455)
+[PASS] testMockUsdcMetadataAndOpenMint() (gas: 88323)
+[PASS] testNoReturnValueTokenFullFlowWorks() (gas: 2734859)
+[PASS] testNonexistentDealRejectsEverything() (gas: 210229)
+[PASS] testOrderingDeliverVsExpireRefundAtDeadlineMinusOne() (gas: 348963)
+[PASS] testOrderingDisputeVsSellerCancel() (gas: 479064)
+[PASS] testOrderingReleaseVsDispute() (gas: 486063)
+[PASS] testOutgoingFeeTokenShortsRecipient() (gas: 3349610)
+[PASS] testResolveBoundaries() (gas: 486254)
+[PASS] testReviewDeadlineBoundary() (gas: 402271)
+[PASS] testReviewDeadlineExactSecondOnlyClaimWorks() (gas: 457309)
+[PASS] testReviewPeriodIsExactlyTwoDays() (gas: 313562)
+[PASS] testSellerCanDisputeOwnDeliveryAndBuyerCannotRelease() (gas: 381774)
+[PASS] testSellerCannotCancelAfterDispute() (gas: 380029)
+[PASS] testSellerDeliversOneSecondBeforeDeadline() (gas: 315507)
+[PASS] testTerminalStatesAreImmutable() (gas: 7414815)
+[PASS] testTwoBuyersSameSellerIndependentDeals() (gas: 741843)
+Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 140.95ms (451.32ms CPU time)
+
+Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
+[PASS] invariantEscrowBalanceEqualsOpenLiabilities() (runs: 256, calls: 32768, reverts: 0)
+
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| EscrowHandler | advance  | 10940 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EscrowHandler | create   | 10905 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EscrowHandler | step     | 10923 | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 26.09s (26.08s CPU time)
+
+Ran 1 test for test/EscrowInvariant.t.sol:EscrowModelInvariantTest
+[PASS]
+EscrowModelInvariantTest invariants:
+[PASS] invariant_conservation
+[PASS] invariant_idsSequential
+[PASS] invariant_matchesReferenceModel
+[PASS] invariant_solvencyAndNoLeak
+[PASS] invariant_terminalStatesFrozen
+ EscrowModelInvariantTest invariants (runs: 256, calls: 32768, reverts: 0)
+
+╭--------------+----------------+-------+---------+----------╮
+| Contract     | Selector       | Calls | Reverts | Discards |
++============================================================+
+| ModelHandler | act            | 3703  | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| ModelHandler | create         | 3782  | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| ModelHandler | donate         | 3541  | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| ModelHandler | step           | 14444 | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| ModelHandler | warp           | 3592  | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| ModelHandler | warpToBoundary | 3706  | 0       | 0        |
+╰--------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 52.59s (52.58s CPU time)
+
+Ran 5 test suites in 52.59s (78.97s CPU time): 51 tests passed, 0 failed, 0 skipped (51 total tests)
+
+╭------------------+-----------------+-------------------+-----------------+-----------------╮
+| File             | % Lines         | % Statements      | % Branches      | % Funcs         |
++============================================================================================+
+| src/Escrow.sol   | 100.00% (57/57) | 100.00% (99/99)   | 100.00% (23/23) | 100.00% (10/10) |
+|------------------+-----------------+-------------------+-----------------+-----------------|
+| src/MockUSDC.sol | 100.00% (3/3)   | 100.00% (2/2)     | N/A (0/0)       | 100.00% (3/3)   |
+|------------------+-----------------+-------------------+-----------------+-----------------|
+| Total            | 100.00% (60/60) | 100.00% (101/101) | 100.00% (23/23) | 100.00% (13/13) |
+╰------------------+-----------------+-------------------+-----------------+-----------------╯

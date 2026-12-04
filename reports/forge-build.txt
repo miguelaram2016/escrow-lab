@@ -1,0 +1,221 @@
+Compiling 5 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.59s
+Compiler run successful!
+
+╭--------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract           | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++======================================================================================================+
+| BlacklistToken     | 2,154            | 2,598             | 22,422             | 46,554              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| CallbackToken      | 2,386            | 3,259             | 22,190             | 45,893              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| Escrow             | 4,060            | 4,279             | 20,516             | 44,873              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| FalseReturnToken   | 2,016            | 2,460             | 22,560             | 46,692              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| FeeOnTransferToken | 1,978            | 2,437             | 22,598             | 46,715              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| FeeToken           | 1,880            | 2,869             | 22,696             | 46,283              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| HookToken          | 1,994            | 2,455             | 22,582             | 46,697              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| MockUSDC           | 1,862            | 2,333             | 22,714             | 46,819              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| NoReturnToken      | 899              | 927               | 23,677             | 48,225              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| OutgoingFeeToken   | 2,096            | 2,559             | 22,480             | 46,593              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| Party              | 1,487            | 1,515             | 23,089             | 47,637              |
+╰--------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:39:13
+   │
+39 │         if (deliveryDeadline <= block.timestamp || deliveryDeadline > block.timestamp + 365 days) revert WrongTime();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:39:52
+   │
+39 │         if (deliveryDeadline <= block.timestamp || deliveryDeadline > block.timestamp + 365 days) revert WrongTime();
+   │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+   ╭▸ src/Escrow.sol:44:13
+   │
+44 │         if (token.balanceOf(address(this)) - beforeBalance != amount) revert IncorrectDeposit();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:52:13
+   │
+52 │         if (block.timestamp >= d.deliveryDeadline) revert WrongTime();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/Escrow.sol:54:28
+   │
+54 │         d.reviewDeadline = uint64(block.timestamp + REVIEW_PERIOD);
+   │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:68:13
+   │
+68 │         if (block.timestamp < d.deliveryDeadline) revert WrongTime();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:75:13
+   │
+75 │         if (block.timestamp < d.reviewDeadline) revert WrongTime();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/Escrow.sol:90:13
+   │
+90 │         if (block.timestamp >= d.reviewDeadline) revert WrongTime();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:103:31
+    │
+103 │         uint256 deliveredAt = block.timestamp + 3 days;
+    │                               ━━━━━━━━━━━━━━━
+104 │         (uint256 id,) = _fund();
+105 │         vm.warp(deliveredAt);
+    │         ──────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:33:27
+    │
+ 33 │         deadline = uint64(block.timestamp + 7 days);
+    │                           ━━━━━━━━━━━━━━━
+    ‡
+114 │         vm.warp(dl - 1);
+    │         ─────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:149:45
+    │
+149 │         uint256 at = bound(dt, 0, 4 days) + block.timestamp;
+    │                                             ━━━━━━━━━━━━━━━
+150 │         vm.warp(at);
+    │         ─────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:161:22
+    │
+161 │         uint256 at = block.timestamp + bound(dt, 0, 10 days);
+    │                      ━━━━━━━━━━━━━━━
+162 │         vm.warp(at);
+    │         ─────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:33:27
+    │
+ 33 │         deadline = uint64(block.timestamp + 7 days);
+    │                           ━━━━━━━━━━━━━━━
+    ‡
+162 │         vm.warp(at);
+    │         ─────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:33:27
+    │
+ 33 │         deadline = uint64(block.timestamp + 7 days);
+    │                           ━━━━━━━━━━━━━━━
+    ‡
+294 │         vm.warp(block.timestamp + 400 days);
+    │         ─────────────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:294:17
+    │
+294 │         vm.warp(block.timestamp + 400 days);
+    │         ────────━━━━━━━━━━━━━━━──────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:33:27
+    │
+ 33 │         deadline = uint64(block.timestamp + 7 days);
+    │                           ━━━━━━━━━━━━━━━
+    ‡
+274 │         (id,) = _fund(); vm.warp(block.timestamp + 8 days); e.refundExpired(id);
+    │                          ───────────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:274:34
+    │
+274 │         (id,) = _fund(); vm.warp(block.timestamp + 8 days); e.refundExpired(id);
+    │                          ────────━━━━━━━━━━━━━━━────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:33:27
+    │
+ 33 │         deadline = uint64(block.timestamp + 7 days);
+    │                           ━━━━━━━━━━━━━━━
+    ‡
+282 │         (id,) = _delivered(); vm.warp(block.timestamp + 2 days); e.claimAfterReview(id);
+    │                               ───────────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/EscrowHardening.t.sol:282:39
+    │
+282 │         (id,) = _delivered(); vm.warp(block.timestamp + 2 days); e.claimAfterReview(id);
+    │                               ────────━━━━━━━━━━━━━━━────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+

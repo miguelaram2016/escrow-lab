@@ -1,0 +1,12 @@
+PASS rc=0  forge build  -> reports/forge-build.txt
+PASS rc=0  forge test  -> reports/forge-test.txt
+PASS rc=0  forge coverage  -> reports/coverage.txt
+PASS rc=0  forge gas report  -> reports/gas-report.txt
+PASS rc=0  slither (json)  -> reports/slither.txt
+PASS rc=0  web typecheck  -> reports/web-typecheck.txt
+PASS rc=0  web build  -> reports/web-build.txt
+PASS rc=0  npm audit (prod)  -> reports/npm-audit.txt
+PASS rc=0  npm audit (all)  -> reports/npm-audit-all.txt
+PASS rc=0  playwright e2e  -> reports/e2e.txt
+--- done; failures=0
+exit=0

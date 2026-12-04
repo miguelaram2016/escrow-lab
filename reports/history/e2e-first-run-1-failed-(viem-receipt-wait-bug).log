@@ -1,0 +1,63 @@
+
+Running 20 tests using 1 worker
+
+  ok  1 e2e\escrow.spec.ts:23:3 › happy paths (every lab from the README, driven through the browser) › Lab 1: fund -> deliver -> release moves exactly the deposit to the seller (1.0s)
+  ok  2 e2e\escrow.spec.ts:45:3 › happy paths (every lab from the README, driven through the browser) › Lab 2: dispute then arbiter splits 40 / 60 (743ms)
+  ok  3 e2e\escrow.spec.ts:59:3 › happy paths (every lab from the README, driven through the browser) › Lab 3: expired delivery -> anyone refunds the buyer; seller can no longer deliver (3.0s)
+  ok  4 e2e\escrow.spec.ts:74:3 › happy paths (every lab from the README, driven through the browser) › Lab 5: review window elapses -> anyone finalizes to the seller; dispute no longer possible (2.9s)
+  ok  5 e2e\escrow.spec.ts:88:3 › happy paths (every lab from the README, driven through the browser) › seller cancel refunds the buyer (607ms)
+  ok  6 e2e\escrow.spec.ts:99:3 › role guards and account switching › actions are disabled with the contract's own reason when the role is wrong (628ms)
+  ok  7 e2e\escrow.spec.ts:114:3 › role guards and account switching › switching accounts swaps balance and address and never shows another role's data (565ms)
+  ok  8 e2e\escrow.spec.ts:124:3 › role guards and account switching › only the buyer can fund; the fund button is disabled for other roles (508ms)
+  ok  9 e2e\escrow.spec.ts:131:3 › failure handling › wallet rejection: user sees "rejected", nothing changes on-chain (687ms)
+  ok 10 e2e\escrow.spec.ts:143:3 › failure handling › stale UI + on-chain revert: a mined, reverted tx is reported as reverted and funds do not move (586ms)
+  ok 11 e2e\escrow.spec.ts:158:3 › failure handling › stale UI without the hook: pre-send simulation blocks the doomed transaction (581ms)
+  ok 12 e2e\escrow.spec.ts:172:3 › failure handling › RPC outage: banner shown, actions locked, recovers automatically (4.6s)
+  ok 13 e2e\escrow.spec.ts:184:3 › failure handling › wrong network: refuses to act and says which chain it found (4.6s)
+  ok 14 e2e\escrow.spec.ts:194:3 › failure handling › invalid form input is rejected before anything is sent (584ms)
+  ok 15 e2e\escrow.spec.ts:208:3 › failure handling › bad deal id shows a clear error and no stale deal (548ms)
+  ok 16 e2e\escrow.spec.ts:218:3 › concurrency and reload behaviour › double-clicking "fund" creates exactly one agreement (2.1s)
+  ok 17 e2e\escrow.spec.ts:228:3 › concurrency and reload behaviour › double-clicking an action sends one transaction (594ms)
+  x  18 e2e\escrow.spec.ts:236:3 › concurrency and reload behaviour › reload while a transaction is pending resumes tracking and reaches confirmed (16.2s)
+  ok 19 e2e\escrow.spec.ts:250:3 › concurrency and reload behaviour › out-of-order replies: a slow answer for deal A never overwrites deal B (4.2s)
+  ok 20 e2e\escrow.spec.ts:264:3 › concurrency and reload behaviour › state changed by someone else appears without a manual refresh (2.8s)
+
+
+  1) e2e\escrow.spec.ts:236:3 › concurrency and reload behaviour › reload while a transaction is pending resumes tracking and reaches confirmed 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('tx-status').first()
+    Expected: "confirmed"
+    Received: "pending"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('tx-status').first() with timeout 15000ms
+      - waiting for getByTestId('tx-status').first()
+        34 × locator resolved to <span data-testid="tx-status">pending</span>
+           - unexpected value "pending"
+
+
+      244 |     await expect(page.getByTestId('tx-status').first()).toHaveText('pending'); // restored from localStorage
+      245 |     gated = false;
+    > 246 |     await expect(page.getByTestId('tx-status').first()).toHaveText('confirmed');
+          |                                                         ^
+      247 |     expect((await dealState(id)).state).toBe('Delivered');
+      248 |   });
+      249 |
+        at D:\AI\Escrow-Lab\web\e2e\escrow.spec.ts:246:57
+
+    Error Context: test-results\escrow-concurrency-and-rel-605cf-cking-and-reaches-confirmed\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\escrow-concurrency-and-rel-605cf-cking-and-reaches-confirmed\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\escrow-concurrency-and-rel-605cf-cking-and-reaches-confirmed\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\escrow.spec.ts:236:3 › concurrency and reload behaviour › reload while a transaction is pending resumes tracking and reaches confirmed 
+  19 passed (57.8s)

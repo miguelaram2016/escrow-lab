@@ -4,7 +4,39 @@
 
 ## How the pieces fit
 
-The Next.js page talks directly to Anvil at `127.0.0.1:8545` via viem. It selects one of three Anvil-controlled unlocked addresses; it does not use a wallet signature or authenticate a user. `MockUSDC` is a token ledger. `Escrow` holds tokens and tracks agreements. Each deployment points at a single immutable token. The node, balances and deployments are ephemeral unless separately persisted. `deployment.json` is generated locally and must match the running chain; a new chain requires redeployment and frontend rebuild/restart.
+The Next.js page talks directly to Anvil at `127.0.0.1:8545` via viem. It selects one of three Anvil-controlled unlocked addresses; it does not use a wallet signature or authenticate a user. `MockUSDC` is a token ledger. `Escrow` holds tokens and tracks agreements. Each deployment points at a single immutable token. The node, balances and deployments are ephemeral unless separately persisted. `scripts/deploy.sh` writes the deployed addresses to `web/.env.local` (git-ignored, `NEXT_PUBLIC_*` variables); a new chain requires redeployment **and** a restart of the Next.js server so it picks up the new addresses (`scripts/stop.sh && scripts/dev.sh` does both).
+
+## v0.2 system map
+
+```
+ browser (Next.js page, viem)  --JSON-RPC-->  Anvil 127.0.0.1:8545 (chain 31337)
+        |  reads: deals(id), balanceOf, getBlock, simulateContract(blockTag:'pending')
+        |  writes: approve, create, markDelivered, release, ... (unlocked public test accounts)
+        v
+ Escrow.sol ----transferFrom/transfer----> MockUSDC.sol (6 decimals, open mint)
+```
+
+### Frontend design rules (v0.2)
+1. **The chain is the source of truth.** Every action button is enabled only if the node, simulating *as that role against the next block*, says it would succeed; otherwise it stays disabled and shows the contract's own reason (`Unauthorized`, `Wrong state`, `Wrong time window`). The page polls every 2 s and also after each transaction.
+2. **No stale data.** Only the newest refresh may write state; the view is keyed to (role, deal id) so a slow answer for another role or ID is never shown.
+3. **Never send a doomed transaction.** A fresh simulation runs immediately before sending; if the chain moved on, the user sees `Not sent: …` instead of burning gas.
+4. **Transactions have visible lifecycle.** `pending → confirmed | reverted | unknown`, with hash and block. Hashes are saved to `localStorage` before waiting, so a reload resumes tracking. Receipts are polled directly (viem's helper waits for a *new block*, which a quiet Anvil never mines).
+5. **One click = one transaction.** A synchronous lock plus disabled buttons prevent duplicate submissions; funding reuses an existing sufficient allowance instead of approving twice.
+6. **Fail closed.** Wrong chain id, unreachable RPC, missing deployment, or a non-loopback RPC URL locks all actions and says why.
+
+### Test architecture
+| Layer | Files | What it proves |
+|---|---|---|
+| Unit | `test/Escrow.t.sol` (v0.1), `test/EscrowSecurity.t.sol` | Happy paths, basic auth, basic re-entry |
+| Hardening | `test/EscrowHardening.t.sol` (38) | Exact-second boundaries, both orderings of every race, auth matrix, terminal immutability, concurrent deals, donations, odd tokens, hostile recipients |
+| Mocks | `test/mocks/BadTokens.sol` | Fee-on-transfer, outgoing fee, blacklist, false-return, no-return, ERC-777-style hook + a re-entering `Party` contract |
+| Invariants | `test/EscrowInvariant.t.sol` | A reference model predicts accept/reject, post-state and payouts for every random call; five invariants (solvency, conservation, model agreement, terminal freeze, sequential ids) |
+| Mutation | `scripts/mutation_check.py` | 20 deliberate bugs; the suite must fail for each (19 killed, 1 equivalent survivor) |
+| Browser | `web/e2e/escrow.spec.ts` (20) | Every lab, role guards, rejection, on-chain revert, RPC outage, wrong network, duplicates, reload-while-pending, out-of-order replies |
+| Static | Slither 0.11.6, `forge build` lints | 5 Low `timestamp` notices, accepted |
+
+## v0.1 contract walkthrough (unchanged contracts)
+
 
 An ERC-20 balance is measured in integer base units. MockUSDC reports six decimals, so one mUSDC equals 1,000,000 base units. Approval grants an allowance; it is a separate transaction from funding and can remain if the second transaction fails. A transaction either completes all state changes or reverts them. A receipt shows whether it succeeded. A `view` call reads state without a transaction. `msg.sender` identifies the immediate caller; it is not a legal identity.
 
