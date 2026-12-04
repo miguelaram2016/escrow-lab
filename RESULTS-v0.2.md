@@ -71,10 +71,20 @@ These are things that were wrong or weak, found *by* the new checks:
 Formal verification and symbolic execution; external fuzzers (Echidna/Medusa); Mythril; testnet; wallet-signature flow (UI still uses unlocked Anvil accounts by design); implementation of any dispute change (awaiting approval); human audit; legal/compliance; Firefox/Safari tests; screenshot/visual regression; accessibility audit (the UI uses labelled inputs and `role=status/alert`, but no axe scan was run).
 
 ## 8. Independent review
-INDEPENDENT_REVIEW_PLACEHOLDER
+- **Phase 2A attempt:** failed instantly with a provider quota error (HTTP 429, MiniMax). Not retried in a loop.
+- **Phase 2B attempt:** one read-only MiniMax-M3.1-Flash subagent was dispatched for the contracts within existing usage limits (no paid provider). It is an LLM, **not a human auditor**. Its findings, if/when delivered, are added to `docs/SECURITY-FINDINGS.md` as **[I]** items; until then **no finding in this report has independent confirmation**. Treat the register as self-review + tooling + tests.
+- Claude and ChatGPT reviews are prepared (bundle + brief) but **not performed by me**; they need you to upload the bundle.
 
 ## 9. Bundles (`dist/`, git-ignored)
-BUNDLES_PLACEHOLDER
+Built from committed `HEAD` by `python scripts/make_bundles.py` (refuses to run on a dirty tree; secret/path scan fails the build). Hashes are in `dist/BUNDLE-HASHES.txt` (they cannot live inside the bundle they describe).
+
+| File | Content |
+|---|---|
+| `dist/escrow-lab-v0.2-source.zip` | Source only: contracts, tests, web source + lockfile, scripts, docs. No `node_modules`, `lib/`, `tools/`, `.env*`, reports, build output |
+| `dist/escrow-lab-v0.2-review.zip` | Source + `reports/` evidence + `REVIEW-BRIEF.md` (what to attack, known issues, prompt) + v0.1 evidence logs |
+| `dist/ESCROW-LAB-REVIEW-FLAT.md` | The key review material as one markdown file for chat UIs with file-count limits |
+
+**Clean-room proof:** `bash scripts/verify_clean_room.sh` unpacks the source zip into an empty directory, installs pinned dependencies from scratch, and passed (51 Foundry tests, web `build` and `typecheck`). It found a real bug on its first run: `web/lib/chain.ts` had been silently excluded from git since v0.1 because `.gitignore` said `lib/` (fixed to `/lib/`). The e2e suite was *not* repeated inside the clean room.
 
 ## 10. Recommendations for the next phase
 1. **Decide the dispute policy** (5 questions at the end of `docs/DISPUTE-RECOVERY-DESIGN.md`). F-01 is the only High; everything else waits on it because pull payments, the arbitration window and mutual settlement all rewrite `_settle`.

@@ -109,6 +109,7 @@ def main():
 
     for p in (src_zip, rev_zip, flat):
         print(f"{p.name:42} {p.stat().st_size/1024:8.1f} KiB  sha256 {sha(p.read_bytes())}")
+    (DIST / "BUNDLE-HASHES.txt").write_text("".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in (src_zip, rev_zip, flat)) + f"commit {head}\n", encoding="utf-8")
     print(f"source files: {len(src_entries)}, review files: {len(review_entries)}, HEAD {head}")
 
 
