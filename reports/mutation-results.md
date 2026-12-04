@@ -6,13 +6,13 @@
 |---|---|---|
 | deliver boundary >= -> > | KILLED | invariant_matchesReferenceModel, testDeliveryDeadlineBoundary, testFuzzDeliverXorRefund, testRefundAtDeadline |
 | refund boundary < -> <= | KILLED | invariant_matchesReferenceModel, testDeliveryDeadlineBoundary, testFuzzDeliverXorRefund, testRefundAtDeadline |
-| claim boundary < -> <= | KILLED | testBlacklistedSellerFreezesReleaseUntilUnblocked, testFuzzDisputeXorClaim, testNoRefundPathAfterDeliveryClaimPaysSellerInFull, testReviewDeadlineExactSecondOnlyClaimWorks |
+| claim boundary < -> <= | KILLED | invariant_matchesReferenceModel, testBlacklistedSellerFreezesReleaseUntilUnblocked, testFuzzDisputeXorClaim, testNoRefundPathAfterDeliveryClaimPaysSellerInFull |
 | dispute boundary >= -> > | KILLED | invariant_matchesReferenceModel, testFuzzDisputeXorClaim, testReviewDeadlineExactSecondOnlyClaimWorks, testReviewTimeout |
 | release: drop buyer check | KILLED | invariant_matchesReferenceModel, testAuthorizationMatrix, testTwoBuyersSameSellerIndependentDeals, testUnauthorizedActions |
 | resolve: drop arbiter check | KILLED | invariant_matchesReferenceModel, testAuthorizationMatrix, testDisputedFundsLockedForeverIfArbiterSilent, testFuzzDisputeSplit |
 | resolve: drop split bound | KILLED | testFuzzDisputeSplit, testResolveBoundaries |
 | markDelivered: drop seller check | KILLED | invariant_matchesReferenceModel, testAuthorizationMatrix, testUnauthorizedActions |
-| cancelBySeller: allow Disputed | KILLED | invariant_matchesReferenceModel, testDisputedFundsLockedForeverIfArbiterSilent, testOrderingDisputeVsSellerCancel, testSellerCannotCancelAfterDispute |
+| cancelBySeller: allow Disputed | KILLED | testDisputedFundsLockedForeverIfArbiterSilent, testOrderingDisputeVsSellerCancel, testSellerCannotCancelAfterDispute |
 | refundExpired pays seller | KILLED | invariant_matchesReferenceModel, testRefundAtDeadline |
 | create: drop deposit-delta check | KILLED | testFeeDepositRevertsAtomically, testFeeOnTransferTokenRejectedAtDeposit, testShrinkingBalanceTokenRevertsAtomically |
 | settle: pay seller full amount | KILLED | invariant_matchesReferenceModel, invariant_solvencyAndNoLeak, testCallbackCannotReenterSettlement, testCannotReplayAnyTerminalSettlement |
