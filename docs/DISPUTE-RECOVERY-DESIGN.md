@@ -46,7 +46,7 @@ Two sub-variants:
 |---|---|---|
 | 100% refund buyer | buyer | Buyer disputes everything and waits |
 | 100% pay seller | seller | Seller delivers junk, buyer must win in time |
-| 50/50 (recommended default) | neither wins by silence | Both lose 50% of the disputed amount ⇒ pressure to settle |
+| 50/50 (original proposal's default; now only a *chosen* value) | neither wins by silence | Both lose 50% of the disputed amount ⇒ pressure to settle |
 | Per-deal `fallbackBuyerBps` fixed at creation | negotiated | Needs UI so seller sees it before work starts |
 | Burn / third-party sink | nobody | Destroys value; legally awkward. Rejected. |
 
@@ -69,7 +69,7 @@ Attacks explicitly considered: unavailable buyer/seller/arbiter; arbiter bribery
 ## 4. Settlement mechanics change (separate decision): pull payments
 Push payouts let one blocked address freeze the other party's money. Replace `_settle` transfers with credit-then-claim (`claimable[token-holder] += x`, `withdraw()`), keeping terminal-state and solvency invariants (`balance == open liabilities + unclaimed credits`). This also removes the re-entrancy surface from every settlement path. Cost: one extra tx per payee. Recommended together with A because both rewrite `_settle`; flagged separately since it changes UX.
 
-## 5. Recommendation (what I would build as v0.3)
+## 5. Original recommendation (**superseded** where it conflicts with the decision tables below: no default fallback, 14-day arbitration window, consent phase added)
 
 1. **A** with per-deal immutable `arbitrationWindow` (bounded 1–30 days, default 7) and `fallbackBuyerBps` (0–10000, default 5000), shown in the UI at creation and in `Created`.
 2. **C1** propose/accept settlement in `Delivered` and `Disputed`.
