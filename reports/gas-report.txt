@@ -1,24 +1,24 @@
 No files changed, compilation skipped
 
+Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
+[PASS] testCallbackCannotReenterSettlement() (gas: 2138875)
+[PASS] testCannotReplayAnyTerminalSettlement() (gas: 2087987)
+[PASS] testFeeDepositRevertsAtomically() (gas: 1927150)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.93ms (2.48ms CPU time)
+
 Ran 8 tests for test/Escrow.t.sol:EscrowTest
 [PASS] testDealsIsolated() (gas: 664817)
 [PASS] testFundingAndRelease() (gas: 426785)
-[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 528783, ~: 529890)
+[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 529053, ~: 529914)
 Logs:
-  Bound result 968702594
+  Bound result 604800
 
 [PASS] testInvalidInput() (gas: 107436)
 [PASS] testRefundAtDeadline() (gas: 366124)
 [PASS] testReviewTimeout() (gas: 419853)
 [PASS] testSellerCancel() (gas: 304864)
 [PASS] testUnauthorizedActions() (gas: 404909)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 79.51ms (82.49ms CPU time)
-
-Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
-[PASS] testCallbackCannotReenterSettlement() (gas: 2138875)
-[PASS] testCannotReplayAnyTerminalSettlement() (gas: 2087987)
-[PASS] testFeeDepositRevertsAtomically() (gas: 1927150)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 81.14ms (2.16ms CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 107.95ms (105.62ms CPU time)
 
 Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
 [PASS] testAuthorizationMatrix() (gas: 807583)
@@ -36,17 +36,17 @@ Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
 [PASS] testFalseReturningTokenRevertsSettlementAtomically() (gas: 2078437)
 [PASS] testFeeOnTopTokenDrainsOtherDeals() (gas: 2330554)
 [PASS] testFeeOnTransferTokenRejectedAtDeposit() (gas: 1956837)
-[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 330048, ~: 328796)
+[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 330055, ~: 328796)
 Logs:
-  Bound result 92810
+  Bound result 2
 
-[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 385403, ~: 379090)
+[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 385630, ~: 379090)
 Logs:
-  Bound result 92810
+  Bound result 2
 
-[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 499524, ~: 500633)
+[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 499793, ~: 500645)
 Logs:
-  Bound result 968702594
+  Bound result 604800
 
 [PASS] testHookBuyerCannotReenterOnRefund() (gas: 2577553)
 [PASS] testHookBuyerCannotReenterOnResolve() (gas: 2677132)
@@ -72,7 +72,7 @@ Logs:
 [PASS] testShrinkingBalanceTokenRevertsAtomically() (gas: 2018562)
 [PASS] testTerminalStatesAreImmutable() (gas: 7193269)
 [PASS] testTwoBuyersSameSellerIndependentDeals() (gas: 722569)
-Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 81.24ms (245.88ms CPU time)
+Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 112.93ms (293.40ms CPU time)
 
 Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 [PASS] invariantEscrowBalanceEqualsOpenLiabilities() (runs: 256, calls: 32768, reverts: 0)
@@ -80,201 +80,230 @@ Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 ╭---------------+----------+-------+---------+----------╮
 | Contract      | Selector | Calls | Reverts | Discards |
 +=======================================================+
-| EscrowHandler | advance  | 10901 | 0       | 0        |
+| EscrowHandler | advance  | 10872 | 0       | 0        |
 |---------------+----------+-------+---------+----------|
-| EscrowHandler | create   | 10970 | 0       | 0        |
+| EscrowHandler | create   | 11036 | 0       | 0        |
 |---------------+----------+-------+---------+----------|
-| EscrowHandler | step     | 10897 | 0       | 0        |
+| EscrowHandler | step     | 10860 | 0       | 0        |
 ╰---------------+----------+-------+---------+----------╯
 
 Logs:
-  Bound result 5340
-  Bound result 1
-  Bound result 1
-  Bound result 1
-  Bound result 3309
-  Bound result 1
-  Bound result 4
-  Bound result 2156
-  Bound result 4263
-  Bound result 5976
-  Bound result 17
-  Bound result 2908
-  Bound result 4
-  Bound result 172800
-  Bound result 3
-  Bound result 20639
-  Bound result 5
-  Bound result 519
-  Bound result 1
-  Bound result 5168
-  Bound result 172800
-  Bound result 4131
-  Bound result 130236
-  Bound result 2722
-  Bound result 2
-  Bound result 9209
-  Bound result 87
-  Bound result 1
-  Bound result 166386
-  Bound result 258070
-  Bound result 5
-  Bound result 42405
-  Bound result 486
-  Bound result 5
-  Bound result 100000
-  Bound result 98259
-  Bound result 7
-  Bound result 50334
-  Bound result 2125
-  Bound result 8
-  Bound result 665
-  Bound result 854
   Bound result 0
-  Bound result 98258
-  Bound result 11
-  Bound result 3707
-  Bound result 72801
-  Bound result 43183
-  Bound result 8
-  Bound result 123
-  Bound result 3170
-  Bound result 5
-  Bound result 8790
-  Bound result 46080
-  Bound result 9
-  Bound result 51567
-  Bound result 81514
-  Bound result 3064
-  Bound result 222397
-  Bound result 18
-  Bound result 1560
-  Bound result 46080
-  Bound result 1
-  Bound result 1
-  Bound result 22
-  Bound result 53485
-  Bound result 27865
-  Bound result 6406
-  Bound result 1
-  Bound result 25
-  Bound result 18
-  Bound result 17
-  Bound result 277
-  Bound result 2542
-  Bound result 1000
-  Bound result 12
-  Bound result 29
-  Bound result 12
-  Bound result 4749
-  Bound result 20
-  Bound result 83475
-  Bound result 9
-  Bound result 12
-  Bound result 958
-  Bound result 259200
-  Bound result 6
-  Bound result 3342
-  Bound result 1349
-  Bound result 7
-  Bound result 7051
-  Bound result 94
-  Bound result 138230
-  Bound result 174351
-  Bound result 100000
-  Bound result 32
-  Bound result 17
-  Bound result 20
-  Bound result 45568
-  Bound result 60413
-  Bound result 3121
-  Bound result 9
-  Bound result 10
-  Bound result 0
-  Bound result 1107
-  Bound result 172800
-  Bound result 23819
-  Bound result 16
-  Bound result 93
-  Bound result 85157
-  Bound result 5549
-  Bound result 1
-  Bound result 130236
-  Bound result 1713
-  Bound result 177
-  Bound result 3199
-  Bound result 1000
-  Bound result 6
-  Bound result 440
-  Bound result 8
-  Bound result 140048
-  Bound result 25
-  Bound result 41
-  Bound result 38
-  Bound result 3284
-  Bound result 91931
-  Bound result 18
-  Bound result 11663
-  Bound result 3
-  Bound result 1
-  Bound result 2
-  Bound result 4
-  Bound result 3
-  Bound result 86398
-  Bound result 32
-  Bound result 4446
-  Bound result 1753
-  Bound result 84323
-  Bound result 2
-  Bound result 6
-  Bound result 31
-  Bound result 1284
   Bound result 57005
-  Bound result 6
-  Bound result 86399
+  Bound result 45312
+  Bound result 1000
+  Bound result 3
+  Bound result 86400
+  Bound result 171584
+  Bound result 291
+  Bound result 139778
+  Bound result 1
+  Bound result 12886
+  Bound result 2382
   Bound result 2
   Bound result 182
-  Bound result 6685
-  Bound result 999
-  Bound result 208886
-  Bound result 10
-  Bound result 5339
-  Bound result 172679
-  Bound result 148820
-  Bound result 31
-  Bound result 86397
-  Bound result 12
-  Bound result 72799
-  Bound result 1000
-  Bound result 131507
-  Bound result 800
-  Bound result 86267
-  Bound result 49
-  Bound result 5
-  Bound result 0
-  Bound result 100
-  Bound result 669
+  Bound result 1
+  Bound result 1
   Bound result 259200
-  Bound result 47
-  Bound result 772
-  Bound result 46
-  Bound result 46423
-  Bound result 178
-  Bound result 6
-  Bound result 23
-  Bound result 50
-  Bound result 3737
-  Bound result 100
-  Bound result 5978
-  Bound result 137077
-  Bound result 94
-  Bound result 172798
+  Bound result 3
+  Bound result 289
+  Bound result 131507
+  Bound result 179
+  Bound result 4597
+  Bound result 4
+  Bound result 7976
+  Bound result 2156
+  Bound result 2
+  Bound result 3
   Bound result 12
-  Bound result 45568
+  Bound result 12
+  Bound result 98503
+  Bound result 2
+  Bound result 2801
+  Bound result 73882
+  Bound result 1
+  Bound result 7
+  Bound result 28918
   Bound result 10
-  Bound result 49
+  Bound result 10
+  Bound result 10
+  Bound result 6607
+  Bound result 3
+  Bound result 86397
+  Bound result 172810
+  Bound result 777
+  Bound result 7975
+  Bound result 43183
+  Bound result 46080
+  Bound result 5
+  Bound result 179
+  Bound result 12
+  Bound result 12
+  Bound result 12
+  Bound result 131507
+  Bound result 5
+  Bound result 10
+  Bound result 45312
+  Bound result 12
+  Bound result 62147
+  Bound result 130236
+  Bound result 999
+  Bound result 2724
+  Bound result 777
+  Bound result 60226
+  Bound result 3
+  Bound result 222397
+  Bound result 82466
+  Bound result 177
+  Bound result 3
+  Bound result 9
+  Bound result 5352
+  Bound result 13175
+  Bound result 7
+  Bound result 9
+  Bound result 182
+  Bound result 38294
+  Bound result 7
+  Bound result 48802
+  Bound result 45824
+  Bound result 86399
+  Bound result 94718
+  Bound result 8
+  Bound result 5
+  Bound result 73452
+  Bound result 15
+  Bound result 1
+  Bound result 2347
+  Bound result 51540
+  Bound result 6433
+  Bound result 16
+  Bound result 11
+  Bound result 8
+  Bound result 12
+  Bound result 8
+  Bound result 20
+  Bound result 3
+  Bound result 5397
+  Bound result 17
+  Bound result 8
+  Bound result 520
+  Bound result 8
+  Bound result 208886
+  Bound result 3738
+  Bound result 97452
+  Bound result 2493
+  Bound result 3850
+  Bound result 3
+  Bound result 5
+  Bound result 2985
+  Bound result 45568
+  Bound result 30
+  Bound result 172679
+  Bound result 45312
+  Bound result 6
+  Bound result 15
+  Bound result 5623
+  Bound result 23
+  Bound result 26
+  Bound result 23
+  Bound result 92196
+  Bound result 1601
+  Bound result 176877
+  Bound result 3
+  Bound result 4283
+  Bound result 17
+  Bound result 24
+  Bound result 1
+  Bound result 2
+  Bound result 573
+  Bound result 14
+  Bound result 10
+  Bound result 3
+  Bound result 3163
+  Bound result 0
+  Bound result 9
+  Bound result 84021
+  Bound result 36
+  Bound result 13
+  Bound result 3
+  Bound result 130236
+  Bound result 1910
+  Bound result 2045
+  Bound result 5167
+  Bound result 777
+  Bound result 100
+  Bound result 1
+  Bound result 6510
+  Bound result 20
+  Bound result 11
+  Bound result 86398
+  Bound result 40
+  Bound result 48802
+  Bound result 814
+  Bound result 2
+  Bound result 12
+  Bound result 669
+  Bound result 89937
+  Bound result 35
+  Bound result 6327
+  Bound result 6
+  Bound result 73883
+  Bound result 6
+  Bound result 50617
+  Bound result 131507
+  Bound result 3833
+  Bound result 4
+  Bound result 31
+  Bound result 1
+  Bound result 43
+  Bound result 8
+  Bound result 999
+  Bound result 272
+  Bound result 49154
+  Bound result 32
+  Bound result 2313
+  Bound result 48
+  Bound result 135039
+  Bound result 4246
+  Bound result 8
+  Bound result 86399
+  Bound result 16
+  Bound result 180
+  Bound result 48
+  Bound result 98182
+  Bound result 14603
+  Bound result 14257
+  Bound result 29
+  Bound result 2376
+  Bound result 29
+  Bound result 1
+  Bound result 4
+  Bound result 2045
+  Bound result 46
+  Bound result 100
+  Bound result 6
+  Bound result 2196
+  Bound result 180
+  Bound result 1273
+  Bound result 41
+  Bound result 164
+  Bound result 3164
+  Bound result 45824
+  Bound result 15
+  Bound result 784
+  Bound result 59177
+  Bound result 68
+  Bound result 24
+  Bound result 4
+  Bound result 7
+  Bound result 0
+  Bound result 17
+  Bound result 55
+  Bound result 524
+  Bound result 8
+  Bound result 41638
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 10.30s (10.29s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.74s (17.74s CPU time)
 
 Ran 1 test for test/EscrowInvariant.t.sol:EscrowModelInvariantTest
 [PASS]
@@ -282,6 +311,8 @@ EscrowModelInvariantTest invariants:
 [PASS] invariant_conservation
 [PASS] invariant_idsSequential
 [PASS] invariant_matchesReferenceModel
+[PASS] invariant_perDealPayoutExactlyOnce
+[PASS] invariant_shadowStateMatches
 [PASS] invariant_solvencyAndNoLeak
 [PASS] invariant_terminalStatesFrozen
  EscrowModelInvariantTest invariants (runs: 256, calls: 32768, reverts: 0)
@@ -289,30 +320,30 @@ EscrowModelInvariantTest invariants:
 ╭--------------+----------------+-------+---------+----------╮
 | Contract     | Selector       | Calls | Reverts | Discards |
 +============================================================+
-| ModelHandler | act            | 3671  | 0       | 0        |
+| ModelHandler | act            | 3582  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | create         | 3655  | 0       | 0        |
+| ModelHandler | create         | 3583  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | donate         | 3683  | 0       | 0        |
+| ModelHandler | donate         | 3686  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | step           | 14438 | 0       | 0        |
+| ModelHandler | step           | 14593 | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | warp           | 3693  | 0       | 0        |
+| ModelHandler | warp           | 3755  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | warpToBoundary | 3628  | 0       | 0        |
+| ModelHandler | warpToBoundary | 3569  | 0       | 0        |
 ╰--------------+----------------+-------+---------+----------╯
 
 Logs:
-  COVERAGE markDelivered ok/revert: 5 45
-  COVERAGE release ok/revert: 0 18
-  COVERAGE refundExpired ok/revert: 6 2
-  COVERAGE claimAfterReview ok/revert: 1 4
-  COVERAGE cancelBySeller ok/revert: 3 19
-  COVERAGE dispute ok/revert: 2 3
-  COVERAGE resolve ok/revert: 0 22
-  COVERAGE deals created: 24
+  COVERAGE markDelivered ok/revert: 3 136
+  COVERAGE release ok/revert: 1 22
+  COVERAGE refundExpired ok/revert: 13 10
+  COVERAGE claimAfterReview ok/revert: 0 5
+  COVERAGE cancelBySeller ok/revert: 3 45
+  COVERAGE dispute ok/revert: 0 9
+  COVERAGE resolve ok/revert: 0 21
+  COVERAGE deals created: 70
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 81.84s (81.83s CPU time)
 
 ╭--------------------------------+-----------------+--------+--------+--------+---------╮
 | src/Escrow.sol:Escrow Contract |                 |        |        |        |         |
@@ -327,25 +358,25 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU 
 |--------------------------------+-----------------+--------+--------+--------+---------|
 | REVIEW_PERIOD                  |             282 |    282 |    282 |    282 |       1 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| cancelBySeller                 |           28972 |  40953 |  30963 | 119947 |    4370 |
+| cancelBySeller                 |           28972 |  40671 |  30963 | 119947 |    4181 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| claimAfterReview               |           28844 |  34563 |  28844 |  78137 |    1160 |
+| claimAfterReview               |           28844 |  34530 |  28844 |  78137 |    1073 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| create                         |           27808 | 213539 | 212440 | 242095 |   15805 |
+| create                         |           27808 | 213546 | 212440 | 242095 |   15847 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| deals                          |           15523 |  15523 |  15523 |  15523 |  451028 |
+| deals                          |           15523 |  15523 |  15523 |  15523 |  563972 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| dispute                        |           23705 |  28793 |  28034 |  34692 |    1560 |
+| dispute                        |           23705 |  28730 |  28034 |  34692 |    1584 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| markDelivered                  |           23750 |  27044 |  25908 |  35656 |   10869 |
+| markDelivered                  |           23750 |  26936 |  25908 |  35656 |   11289 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| nextId                         |            2405 |   2405 |   2405 |   2405 |   11024 |
+| nextId                         |            2405 |   2405 |   2405 |   2405 |   11015 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| refundExpired                  |           28770 |  47341 |  56588 |  56588 |    2912 |
+| refundExpired                  |           28770 |  47294 |  56588 |  56588 |    3169 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| release                        |           28801 |  31986 |  28801 | 119824 |    2047 |
+| release                        |           28801 |  32122 |  28801 | 119824 |    2277 |
 |--------------------------------+-----------------+--------+--------+--------+---------|
-| resolve                        |           28919 |  39160 |  28967 | 150684 |    3252 |
+| resolve                        |           28919 |  40470 |  28967 | 150684 |    2717 |
 ╰--------------------------------+-----------------+--------+--------+--------+---------╯
 
 ╭------------------------------------+-----------------+-------+--------+-------+---------╮
@@ -361,11 +392,11 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU 
 |------------------------------------+-----------------+-------+--------+-------+---------|
 | approve                            |           46306 | 46605 |  46678 | 46678 |      53 |
 |------------------------------------+-----------------+-------+--------+-------+---------|
-| balanceOf                          |             559 |  2419 |   2559 |  2559 |  226900 |
+| balanceOf                          |             559 |  2421 |   2559 |  2559 |  229282 |
 |------------------------------------+-----------------+-------+--------+-------+---------|
 | decimals                           |             265 |   265 |    265 |   265 |       1 |
 |------------------------------------+-----------------+-------+--------+-------+---------|
-| mint                               |           34155 | 34667 |  34167 | 68355 |    3765 |
+| mint                               |           34155 | 34658 |  34167 | 68355 |    3802 |
 |------------------------------------+-----------------+-------+--------+-------+---------|
 | symbol                             |            3129 |  3129 |   3129 |  3129 |       1 |
 |------------------------------------+-----------------+-------+--------+-------+---------|
@@ -377,35 +408,35 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU 
 +==========================================================================================================+
 | Deployment Cost                                  | Deployment Size |        |        |         |         |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-|                                          3665054 |           13870 |        |        |         |         |
+|                                          3745316 |           14241 |        |        |         |         |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
 |                                                  |                 |        |        |         |         |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
 | Function Name                                    | Min             | Avg    | Median | Max     | # Calls |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| act                                              |            2517 | 594923 | 559452 | 1868991 |    3702 |
+| act                                              |            2539 | 725222 | 582565 | 2235490 |    3640 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| create                                           |          276951 | 683022 | 647798 | 1931954 |    3679 |
+| create                                           |          299102 | 820359 | 676307 | 2245891 |    3653 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| created                                          |            2340 |   2340 |   2340 |    2340 |       1 |
+| created                                          |            2329 |   2329 |   2329 |    2329 |       1 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| donate                                           |           49598 |  52126 |  52110 |   86322 |    3709 |
+| donate                                           |           49598 |  52173 |  52110 |   86322 |    3746 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
 | everyone                                         |            4678 |   4678 |   4678 |    4678 |      11 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| everyoneLength                                   |            2403 |   2403 |   2403 |    2403 |      12 |
+| everyoneLength                                   |            2414 |   2414 |   2414 |    2414 |      12 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| minted                                           |            2428 |   2428 |   2428 |    2428 |       2 |
+| minted                                           |            2329 |   2329 |   2329 |    2329 |       2 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| okCount                                          |            2485 |   2485 |   2485 |    2485 |       7 |
+| okCount                                          |            2496 |   2496 |   2496 |    2496 |       7 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| revertCount                                      |            2528 |   2528 |   2528 |    2528 |       7 |
+| revertCount                                      |            2517 |   2517 |   2517 |    2517 |       7 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| step                                             |            2449 | 622441 | 583819 | 1888159 |   14543 |
+| step                                             |            2449 | 745238 | 605168 | 2310817 |   14814 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| warp                                             |            3539 |   3539 |   3539 |    3539 |    3709 |
+| warp                                             |            3539 |   3539 |   3539 |    3539 |    3817 |
 |--------------------------------------------------+-----------------+--------+--------+---------+---------|
-| warpToBoundary                                   |            2455 |  24792 |  24431 |   27370 |    3653 |
+| warpToBoundary                                   |            2477 |  24867 |  24453 |   27392 |    3631 |
 ╰--------------------------------------------------+-----------------+--------+--------+---------+---------╯
 
 ╭--------------------------------------------------+-----------------+-------+--------+-------+---------╮
@@ -443,11 +474,11 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU 
 |--------------------------------------------------+-----------------+--------+--------+--------+---------|
 | Function Name                                    | Min             | Avg    | Median | Max    | # Calls |
 |--------------------------------------------------+-----------------+--------+--------+--------+---------|
-| advance                                          |            6553 |   6762 |   6553 |   7237 |   10969 |
+| advance                                          |            6553 |   6766 |   6553 |   7237 |   10942 |
 |--------------------------------------------------+-----------------+--------+--------+--------+---------|
-| create                                           |          231749 | 232055 | 231773 | 248873 |   11028 |
+| create                                           |          231749 | 232063 | 231773 | 249569 |   11096 |
 |--------------------------------------------------+-----------------+--------+--------+--------+---------|
-| step                                             |            7911 |  52984 |  34077 | 128946 |   10958 |
+| step                                             |            7911 |  52567 |  34077 | 130326 |   10947 |
 ╰--------------------------------------------------+-----------------+--------+--------+--------+---------╯
 
 ╭---------------------------------------------+-----------------+-------+--------+-------+---------╮
@@ -659,4 +690,4 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.04s (19.04s CPU 
 ╰---------------------------------------------------------+-----------------+-------+--------+-------+---------╯
 
 
-Ran 5 test suites in 19.34s (29.58s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)
+Ran 5 test suites in 82.69s (99.81s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)

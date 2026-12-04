@@ -1,21 +1,21 @@
 No files changed, compilation skipped
 
+Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
+[PASS] testCallbackCannotReenterSettlement() (gas: 2138875)
+[PASS] testCannotReplayAnyTerminalSettlement() (gas: 2087987)
+[PASS] testFeeDepositRevertsAtomically() (gas: 1927150)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.10ms (1.88ms CPU time)
+
 Ran 8 tests for test/Escrow.t.sol:EscrowTest
 [PASS] testDealsIsolated() (gas: 664817)
 [PASS] testFundingAndRelease() (gas: 426785)
-[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 528786, ~: 529798)
+[PASS] testFuzzDisputeSplit(uint256) (runs: 1000, μ: 528799, ~: 529798)
 [PASS] testInvalidInput() (gas: 107436)
 [PASS] testRefundAtDeadline() (gas: 366124)
 [PASS] testReviewTimeout() (gas: 419853)
 [PASS] testSellerCancel() (gas: 304864)
 [PASS] testUnauthorizedActions() (gas: 404909)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 67.99ms (70.23ms CPU time)
-
-Ran 3 tests for test/EscrowSecurity.t.sol:EscrowSecurityTest
-[PASS] testCallbackCannotReenterSettlement() (gas: 2138875)
-[PASS] testCannotReplayAnyTerminalSettlement() (gas: 2087987)
-[PASS] testFeeDepositRevertsAtomically() (gas: 1927150)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 68.19ms (1.79ms CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 107.77ms (99.08ms CPU time)
 
 Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
 [PASS] testAuthorizationMatrix() (gas: 807583)
@@ -33,9 +33,9 @@ Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
 [PASS] testFalseReturningTokenRevertsSettlementAtomically() (gas: 2078437)
 [PASS] testFeeOnTopTokenDrainsOtherDeals() (gas: 2330554)
 [PASS] testFeeOnTransferTokenRejectedAtDeposit() (gas: 1956837)
-[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 329776, ~: 328796)
-[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 384890, ~: 379090)
-[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 499524, ~: 499961)
+[PASS] testFuzzDeliverXorRefund(uint32) (runs: 1000, μ: 330255, ~: 328796)
+[PASS] testFuzzDisputeXorClaim(uint32) (runs: 1000, μ: 386108, ~: 379090)
+[PASS] testFuzzResolveConservesFunds(uint256) (runs: 1000, μ: 499542, ~: 500529)
 [PASS] testHookBuyerCannotReenterOnRefund() (gas: 2577553)
 [PASS] testHookBuyerCannotReenterOnResolve() (gas: 2677132)
 [PASS] testHookSellerCannotReenterOnRelease() (gas: 2606206)
@@ -60,7 +60,7 @@ Ran 42 tests for test/EscrowHardening.t.sol:EscrowHardeningTest
 [PASS] testShrinkingBalanceTokenRevertsAtomically() (gas: 2018562)
 [PASS] testTerminalStatesAreImmutable() (gas: 7193269)
 [PASS] testTwoBuyersSameSellerIndependentDeals() (gas: 722569)
-Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 68.29ms (217.70ms CPU time)
+Suite result: ok. 42 passed; 0 failed; 0 skipped; finished in 116.12ms (302.92ms CPU time)
 
 Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 [PASS] invariantEscrowBalanceEqualsOpenLiabilities() (runs: 256, calls: 32768, reverts: 0)
@@ -68,14 +68,14 @@ Ran 1 test for test/EscrowSecurity.t.sol:EscrowInvariantTest
 ╭---------------+----------+-------+---------+----------╮
 | Contract      | Selector | Calls | Reverts | Discards |
 +=======================================================+
-| EscrowHandler | advance  | 10836 | 0       | 0        |
+| EscrowHandler | advance  | 10906 | 0       | 0        |
 |---------------+----------+-------+---------+----------|
-| EscrowHandler | create   | 10976 | 0       | 0        |
+| EscrowHandler | create   | 10990 | 0       | 0        |
 |---------------+----------+-------+---------+----------|
-| EscrowHandler | step     | 10956 | 0       | 0        |
+| EscrowHandler | step     | 10872 | 0       | 0        |
 ╰---------------+----------+-------+---------+----------╯
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.49s (6.49s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 14.30s (14.30s CPU time)
 
 Ran 1 test for test/EscrowInvariant.t.sol:EscrowModelInvariantTest
 [PASS]
@@ -83,6 +83,8 @@ EscrowModelInvariantTest invariants:
 [PASS] invariant_conservation
 [PASS] invariant_idsSequential
 [PASS] invariant_matchesReferenceModel
+[PASS] invariant_perDealPayoutExactlyOnce
+[PASS] invariant_shadowStateMatches
 [PASS] invariant_solvencyAndNoLeak
 [PASS] invariant_terminalStatesFrozen
  EscrowModelInvariantTest invariants (runs: 256, calls: 32768, reverts: 0)
@@ -90,19 +92,19 @@ EscrowModelInvariantTest invariants:
 ╭--------------+----------------+-------+---------+----------╮
 | Contract     | Selector       | Calls | Reverts | Discards |
 +============================================================+
-| ModelHandler | act            | 3646  | 0       | 0        |
+| ModelHandler | act            | 3673  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | create         | 3578  | 0       | 0        |
+| ModelHandler | create         | 3634  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | donate         | 3650  | 0       | 0        |
+| ModelHandler | donate         | 3547  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | step           | 14578 | 0       | 0        |
+| ModelHandler | step           | 14689 | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | warp           | 3623  | 0       | 0        |
+| ModelHandler | warp           | 3615  | 0       | 0        |
 |--------------+----------------+-------+---------+----------|
-| ModelHandler | warpToBoundary | 3693  | 0       | 0        |
+| ModelHandler | warpToBoundary | 3610  | 0       | 0        |
 ╰--------------+----------------+-------+---------+----------╯
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.70s (11.69s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 49.62s (49.62s CPU time)
 
-Ran 5 test suites in 11.70s (18.39s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)
+Ran 5 test suites in 49.64s (64.15s CPU time): 55 tests passed, 0 failed, 0 skipped (55 total tests)
