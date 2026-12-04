@@ -3,8 +3,11 @@ import { createPublicClient, createWalletClient, http, parseAbi, keccak256, toHe
 import { foundry } from 'viem/chains';
 import assert from 'node:assert/strict';
 
-const d = JSON.parse(readFileSync(new URL('./lib/deployment.json', import.meta.url)));
-const url = 'http://127.0.0.1:8545';
+// Reads the addresses scripts/deploy.sh wrote (default web/.env.local; override with ENV_FILE). Disposable chain only: this moves the chain clock.
+const env = Object.fromEntries(readFileSync(process.env.ENV_FILE ?? new URL('./.env.local', import.meta.url), 'utf8').split('\n').filter(Boolean).map(l => l.split('=')));
+const d = {token: env.NEXT_PUBLIC_TOKEN, escrow: env.NEXT_PUBLIC_ESCROW, buyer: env.NEXT_PUBLIC_BUYER, seller: env.NEXT_PUBLIC_SELLER, arbiter: env.NEXT_PUBLIC_ARBITER};
+const url = env.NEXT_PUBLIC_RPC_URL;
+if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(url)) throw new Error('Refusing non-loopback RPC ' + url);
 const publicClient = createPublicClient({ chain: foundry, transport: http(url) });
 const wallet = (account) => createWalletClient({ account, chain: foundry, transport: http(url) });
 const escrowAbi = parseAbi([
